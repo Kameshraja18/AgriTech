@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/css/weather.css" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <title data-i18n="weather.title">Farm Sage • Weather</title>
+</head>
+
+<body>
+  <div class="box weather-box">
+
+    <div class="left general-data">
+      <div class="main">
+        <input type="text" id="cityInput" data-i18n="weather.placeholder"
+          placeholder="Enter a city (by default, New Delhi)">
+        <br />
+        <button id="search" class="btn btn-primary" data-i18n="common.search">Search</button>
+      </div>
+      <div class="general">
+        <h3 id="city" data-i18n="weather.city">City</h3>
+        <h4 id="region" data-i18n="weather.region">Region</h4>
+        <h5 id="country" data-i18n="weather.country">Country</h5>
+        <br />
+        <br />
+        <h6 id="description" data-i18n="weather.mostly">mostly ---</h6>
+        <p id="temperature">40</p>
+        <!-- image is added in "p" dynamically -->
+      </div>
+    </div>
+
+    <div class="right predictions-data">
+      <div class="hourly">
+        <div>
+          <p data-i18n="common.hourlyForecast">Hourly forecast</p>
+        </div>
+        <div class="hour" id="hour">
+          <!-- cards are entered dynamically -->
+        </div>
+      </div>
+      <div class="daywise">
+        <div>
+          <p data-i18n="common.tenDayForecast">10 days forecast</p>
+        </div>
+        <div class="day" id="day">
+          <!-- cards are entered dynamically -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/weather.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+/* Farm Sage Dashboard - Farming & Nature Theme */
+
+/* Earthy & Organic Color Variables */
+:root {
+    --earth-dark: #3e3328;
+    --leaf-green: #2d6a4f;
+    --fresh-green: #40916c;
+    --light-green: #d8f3dc;
+    --warm-white: #fdfaf6;
+    --soil-brown: #8a6a4b;
+    --sky-blue: #e0f2f1;
+    --harvest-gold: #e9c46a;
+}
+
+/* Background with Warm, Nature-Inspired Overlay */
+body {
+    /* Using a warm overlay to give a sunny, outdoor feel */
+    background: linear-gradient(rgba(253, 250, 246, 0.88), rgba(240, 245, 240, 0.85)), url('images/hero-background.jpeg') fixed;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Poppins', sans-serif;
+    color: var(--earth-dark);
+}
+
+[data-theme="dark"] body {
+    background: linear-gradient(rgba(20, 30, 20, 0.92), rgba(25, 30, 25, 0.95)), url('images/hero-background.jpeg') fixed;
+}
+
+/* Header Styling - Solid & Grounded */
+.header-nav-wrapper {
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 3px solid var(--leaf-green);
+    /* Strong green line */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
+}
+
+[data-theme="dark"] .header-nav-wrapper {
+    background: #1b262c;
+    border-bottom: 3px solid #40916c;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--leaf-green);
+    /* Nature Green */
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation Bar - Pill Shaped & Friendly */
+nav ul {
+    display: flex;
+    gap: 0.8rem;
+    overflow-x: auto;
+    padding: 0.8rem 1rem;
+    align-items: center;
+    scrollbar-width: none;
+}
+
+/* Header Buttons Styling */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-buttons a,
+.header-buttons button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    /* Consistent with nav */
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.calendar-button {
+    background: var(--light-green);
+    /* Minty */
+    color: var(--leaf-green);
+}
+
+.calendar-button:hover {
+    background: var(--leaf-green);
+    color: white;
+}
+
+.logout-button {
+    background: #ffebee !important;
+    /* Soft Red */
+    color: #c62828 !important;
+}
+
+.logout-button:hover {
+    background: #c62828 !important;
+    color: white !important;
+    box-shadow: 0 4px 8px rgba(198, 40, 40, 0.2);
+}
+
+.theme-toggle {
+    background: var(--warm-white);
+    border: 1px solid #e0e0e0;
+    color: var(--earth-dark);
+}
+
+.theme-toggle:hover {
+    background: #e0e0e0;
+}
+
+/* Nav Scrollbar Hide */
+nav ul::-webkit-scrollbar {
+    display: none;
+}
+
+nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    /* Slightly squarer for standard look */
+    background: var(--warm-white);
+    border: 1px solid #e0e0e0;
+    color: var(--leaf-green);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+nav ul li a:hover {
+    background: var(--leaf-green);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(45, 106, 79, 0.2);
+    border-color: var(--leaf-green);
+}
+
+/* Main Container */
+.container {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 1.5rem !important;
+    margin-top: 1.5rem !important;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px dashed var(--leaf-green);
+    /* Farming stitching look */
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--leaf-green);
+}
+
+.section-title p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--earth-dark);
+    font-weight: 500;
+}
+
+/* Cards - Robust & Functional */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* Wider cards */
+    gap: 2.5rem;
+    padding: 1rem;
+}
+
+.grid-item {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    /* Clean shadow, no blur */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    position: relative;
+    top: 0;
+}
+
+/* Top Green Line Accent */
+.grid-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--fresh-green);
+    transition: height 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.grid-item:hover::before {
+    height: 10px;
+    /* Thicker accent on hover */
+}
+
+[data-theme="dark"] .grid-item {
+    background: #252d33;
+    border: 1px solid #36414a;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 200px;
+    /* Taller images */
+    object-fit: cover;
+    border-bottom: 4px solid var(--harvest-gold);
+    /* Gold line separating image */
+}
+
+.grid-item-content {
+    padding: 1.8rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+    color: var(--earth-dark);
+    font-weight: 700;
+}
+
+[data-theme="dark"] .grid-item h3 {
+    color: #e0f2f1;
+}
+
+.grid-item p {
+    font-size: 1rem;
+    color: #5d5d5d;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+[data-theme="dark"] .grid-item p {
+    color: #b0bec5;
+}
+
+.grid-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px dotted #e0e0e0;
+}
+
+.feature-badge {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    /* Tag look */
+    background: var(--light-green);
+    /* Light Mint */
+    color: var(--leaf-green);
+    font-weight: 700;
+}
+
+.arrow-icon {
+    font-size: 1.2rem;
+    color: var(--leaf-green);
+    background: var(--light-green);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.grid-item:hover .arrow-icon {
+    background: var(--leaf-green);
+    color: white;
+    transform: rotate(-45deg);
+    /* Arrow points up-right */
+}
+
+
+/* Loan Section - Distinctive Box */
+.loan-cards {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem !important;
+}
+
+.loan-card {
+    background: #ffffff !important;
+    border: 2px solid #e8e8e8 !important;
+    /* Solid border */
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.loan-card span {
+    background: var(--warm-white) !important;
+    color: var(--leaf-green) !important;
+    font-size: 1.1rem;
+    border-top: 2px solid var(--fresh-green) !important;
+}
+
+.loan-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--harvest-gold);
+}
+
+.loan-guide-section {
+    background: #fff !important;
+    border: 2px solid var(--leaf-green) !important;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a corner ribbon effect via CSS if we wanted, but keeping it simple for now */
+.loan-guide-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: repeating-linear-gradient(45deg,
+            var(--leaf-green),
+            var(--leaf-green) 10px,
+            var(--warm-white) 10px,
+            var(--warm-white) 20px);
+    /* Barber pole / farming tape effect */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section-title h2 {
+        font-size: 2.2rem;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    .header-nav-wrapper {
+        padding-bottom: 0.5rem;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+    }
+}

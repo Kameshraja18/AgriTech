@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Sage - Punjab Dealers Directory</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/shopkeeper.css">
+  <link rel="stylesheet" href="/static/css/theme.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1>Pan-India Agricultural Dealers Directory</h1>
+      <p class="header-subtitle">
+        Your comprehensive guide to agricultural solutions across India
+      </p>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <button class="theme-toggle" aria-label="Toggle dark/light mode"
+          style="background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); color: white;">
+          <i class="fas fa-sun sun-icon"></i>
+          <i class="fas fa-moon moon-icon"></i>
+          <span class="theme-text">Light</span>
+        </button>
+        <a href="/main.html" class="back-button"> ← Back to Main </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="search-container">
+      <div class="search-bar">
+        <div class="search-input-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search dealers, states, cities, or services..."
+            id="searchInput" />
+          <button class="clear-search" id="clearSearch" style="display: none;">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-controls">
+        <div class="filter-group">
+          <label for="categoryFilter">Category:</label>
+          <select id="categoryFilter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="pesticide">Pesticide & Insecticide</option>
+            <option value="tractor">Tractor Leasing</option>
+            <option value="harvester">Harvester Leasing</option>
+            <option value="equipment">Other Equipment</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="locationFilter">State:</label>
+          <select id="locationFilter" class="filter-select">
+            <option value="all">All States</option>
+            <option value="punjab">Punjab</option>
+            <option value="maharashtra">Maharashtra</option>
+            <option value="tamil nadu">Tamil Nadu</option>
+            <option value="uttar pradesh">Uttar Pradesh</option>
+            <option value="karnataka">Karnataka</option>
+            <option value="gujarat">Gujarat</option>
+            <option value="rajasthan">Rajasthan</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortBy">Sort by:</label>
+          <select id="sortBy" class="filter-select">
+            <option value="name">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="location">Location</option>
+          </select>
+        </div>
+
+        <button class="reset-filters" id="resetFilters">
+          <i class="fas fa-undo"></i>
+          Reset
+        </button>
+      </div>
+
+      <!-- Results Summary -->
+      <div class="results-summary" id="resultsSummary">
+        <span id="resultsCount">0</span> dealers found
+      </div>
+    </div>
+
+    <!-- Sections will be dynamically populated by shopkeeper.js -->
+
+    <div class="no-results" id="noResults" style="display: none;">
+      <div class="no-results-content">
+        <i class="fas fa-search"></i>
+        <h3>No dealers found</h3>
+        <p>Try adjusting your search criteria or filters</p>
+        <button class="reset-filters-btn" onclick="resetAllFilters()">
+          <i class="fas fa-undo"></i>
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dealer Details Modal -->
+  <div class="modal" id="dealerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalDealerName">Dealer Details</h3>
+        <button class="modal-close" onclick="closeDealerModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Content will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <style>
+    .site-footer {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: #fff;
+      margin-top: auto;
+      padding: 2rem 1.25rem;
+    }
+
+    .site-footer .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem
+    }
+
+    .footer-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+      padding: 4px
+    }
+
+    .site-footer h3,
+    .site-footer h4 {
+      margin: 0 0 .5rem 0
+    }
+
+    .site-footer p {
+      margin: 0;
+      opacity: .9
+    }
+
+    .site-footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem
+    }
+
+    .site-footer a {
+      color: #fff;
+      text-decoration: none;
+      opacity: .9;
+      transition: opacity .2s
+    }
+
+    .site-footer a:hover {
+      opacity: 1;
+      text-decoration: underline
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 1rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, .25);
+      text-align: center;
+      font-size: .9rem;
+      opacity: .9
+    }
+
+    .social-media {
+      display: flex;
+      gap: 1rem;
+      margin-top: .5rem
+    }
+
+    .social-media a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 50%;
+      transition: all .3s ease;
+      font-size: 1.2rem
+    }
+
+    .social-media a:hover {
+      background: rgba(255, 255, 255, .2);
+      transform: translateY(-2px)
+    }
+  </style>
+
+
+  <script src="/static/js/shopkeeper.js"></script>
+  <script src="/static/js/theme.js"></script>
+</body>
+
+</html>

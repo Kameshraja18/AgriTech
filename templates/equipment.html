@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipment Rentals | Farm Sage</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <link rel="stylesheet" href="/static/css/farmer.css" />
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <h1><i class="fas fa-tractor"></i> Equipment Rentals</h1>
+        <p class="header-subtitle">List and discover rental equipment near you</p>
+        <div style="display:flex; gap: 1rem; align-items:center;">
+          <button class="theme-toggle" aria-label="Toggle dark/light mode">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+            <span class="theme-text">Light</span>
+          </button>
+          <a href="/main.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Main</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <section class="section active">
+        <div class="section-grid">
+          <div class="form-card">
+            <h3><i class="fas fa-plus-circle"></i> List Equipment (Communication users)</h3>
+            <form id="equipment-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="owner-name">Your Name</label>
+                  <input type="text" id="owner-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="owner-contact">Contact Number</label>
+                  <input type="tel" id="owner-contact" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="equipment-name">Equipment Name</label>
+                <input type="text" id="equipment-name" placeholder="e.g., Tractor, Rotavator" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="equipment-location">Location</label>
+                  <input type="text" id="equipment-location" placeholder="e.g., Coimbatore" required />
+                </div>
+                <div class="form-group">
+                  <label for="equipment-price">Rent Price</label>
+                  <input type="text" id="equipment-price" placeholder="e.g., ₹1200/day" required />
+                </div>
+              </div>
+
+              <button type="submit" class="submit-button">
+                <i class="fas fa-plus"></i> Add Listing
+              </button>
+            </form>
+          </div>
+
+          <div class="listings-container">
+            <div class="listings-header">
+              <h3>Available Equipment</h3>
+              <span class="listings-count" id="equipment-count">0 Listings</span>
+            </div>
+            <div id="equipment-display">
+              <div class="empty-state">
+                <i class="fas fa-toolbox"></i>
+                <p>No equipment listed yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/equipment.js"></script>
+</body>
+
+</html>

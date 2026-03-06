@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Yield Prediction | Farm Sage</title>
+    <link rel="icon" type="image/png" href="/static/images/logo_new.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/crop_rec.css"> <!-- Reusing container styles -->
+    <link rel="stylesheet" href="/static/css/dark-mode-fix.css">
+</head>
+
+<body>
+    <div class="container">
+        <div style="position: absolute; top: 20px; right: 20px; display:flex; gap:10px;">
+            <a href="/main.html" class="icon-btn" title="Back to Dashboard"
+                style="font-size:1.2rem; text-decoration:none;">🏠</a>
+            <button class="theme-toggle" aria-label="Toggle dark/light mode">
+                <i class="fas fa-sun sun-icon"></i>
+                <i class="fas fa-moon moon-icon"></i>
+            </button>
+        </div>
+
+        <h1>📊 Crop Yield Prediction</h1>
+        <p style="margin-bottom: 30px; color: var(--text-secondary);">Predict potential yield based on historical
+            trends.</p>
+
+        <form id="yieldForm">
+            <div class="form-grid">
+                <div class="input-group">
+                    <select name="state" id="stateSelect" required>
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <select name="crop" id="cropSelect" required>
+                        <option value="">Select Crop</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <select name="season" id="seasonSelect" required>
+                        <option value="">Select Season</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="number" name="year" placeholder="Year" required min="1990" max="2030" value="2024">
+                </div>
+                <div class="input-group tooltip" data-tooltip="Cultivation Area (Hectares)">
+                    <input type="number" name="area" placeholder="Area (Ha)" required min="0.1" step="0.1">
+                </div>
+                <div class="input-group tooltip" data-tooltip="Expected Annual Rainfall (mm)">
+                    <input type="number" name="rainfall" placeholder="Rainfall (mm)" required min="0" step="0.1">
+                </div>
+                <!-- Note: The model seems to require 'production' as feature. This is unusual for yield prediction. -->
+                <div class="input-group tooltip" data-tooltip="Est. Production or Past Production (Tonnes)">
+                    <input type="number" name="production" placeholder="Production (Tonnes)" required min="0"
+                        step="0.1">
+                </div>
+            </div>
+
+            <button type="submit" class="cta-button primary full-width" style="margin-top: 20px;">
+                <i class="fas fa-chart-line"></i> Predict Yield
+            </button>
+        </form>
+
+        <div id="resultOverlay" style="text-align:center;">
+            <h3 style="color: var(--primary-green);">Predicted Yield:</h3>
+            <div id="resultValue"
+                style="font-size: 2.5rem; font-weight: 700; color: var(--harvest-gold); margin: 10px 0;"></div>
+            <p id="resultText" style="color: var(--text-secondary);">Quintals per Hectare</p>
+            <button onclick="document.getElementById('resultOverlay').style.display='none'"
+                class="cta-button secondary small">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="/static/js/theme.js"></script>
+    <script>
+        // Load options on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/tools/yield-meta');
+                const data = await response.json();
+
+                if (data.loaded) {
+                    const populate = (id, list) => {
+                        const sel = document.getElementById(id);
+                        list.forEach(item => {
+                            const opt = document.createElement('option');
+                            opt.value = item;
+                            opt.textContent = item;
+                            sel.appendChild(opt);
+                        });
+                    };
+                    populate('stateSelect', data.states.sort());
+                    populate('cropSelect', data.crops.sort());
+                    populate('seasonSelect', data.seasons.sort());
+                } else {
+                    console.error('Model or encoders not loaded');
+                    Swal.fire('Warning', 'Yield Prediction model not fully loaded on server.', 'warning');
+                }
+            } catch (e) {
+                console.error('Failed to load yield meta', e);
+            }
+        });
+
+        document.getElementById("yieldForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Making Prediction...';
+            btn.disabled = true;
+
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+
+            try {
+                const response = await fetch('/api/tools/yield-prediction', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    document.getElementById('resultValue').textContent = result.prediction.toFixed(2);
+                    document.getElementById('resultOverlay').style.display = 'block';
+                } else {
+                    throw new Error(result.error || 'Prediction failed');
+                }
+            } catch (error) {
+                Swal.fire('Error', error.message, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

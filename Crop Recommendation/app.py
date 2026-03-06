@@ -107,9 +107,9 @@ def download_report():
         p = canvas.Canvas(buffer, pagesize=A4)
         width, height = A4
         
-        # Logo/Header (optional)
-        p.setFont('Helvetica-Bold', 18)
-        p.drawString(50, height - 60, "AgriTech Crop Recommendation Report")
+    # Logo/Header (optional)
+    p.setFont('Helvetica-Bold', 18)
+    p.drawString(50, height - 60, "Farm Sage Crop Recommendation Report")
         
         # Date & Time
         p.setFont('Helvetica', 10)

@@ -1,0 +1,101 @@
+/* Global Dark Mode Visibility Fixes */
+
+[data-theme="dark"] {
+    /* correct base text colors */
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0bec5;
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --border-color: #333;
+}
+
+[data-theme="dark"] body {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Fix Headings */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: #ffffff !important;
+}
+
+/* Fix Paragraphs & Spans */
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] li,
+[data-theme="dark"] td {
+    color: #d0d0d0 !important;
+}
+
+/* Fix Cards & Containers */
+[data-theme="dark"] .card,
+[data-theme="dark"] .grid-item,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .service-card,
+[data-theme="dark"] .loan-card,
+[data-theme="dark"] .testimonial-card {
+    background-color: #1e1e1e !important;
+    border-color: #333 !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Fix Inputs & Forms */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background-color: #2c2c2c !important;
+    color: #ffffff !important;
+    border-color: #444 !important;
+}
+
+[data-theme="dark"] input::placeholder {
+    color: #888 !important;
+}
+
+/* Fix Links */
+[data-theme="dark"] a {
+    color: #81c784;
+    /* Soft Green */
+}
+
+[data-theme="dark"] a:hover {
+    color: #4caf50;
+}
+
+/* Fix specific hidden elements mentioned */
+[data-theme="dark"] .section-title p {
+    color: #b0bec5 !important;
+}
+
+[data-theme="dark"] .welcome-message {
+    color: #fff !important;
+}
+
+/* Navbar Fixes */
+[data-theme="dark"] .navbar,
+[data-theme="dark"] header {
+    background: #1e1e1e !important;
+    border-bottom: 1px solid #333;
+}
+
+[data-theme="dark"] .nav-link {
+    color: #e0e0e0 !important;
+}
+
+/* Specific Loan Card Text Fix */
+[data-theme="dark"] .loan-card span {
+    background-color: #2c2c2c !important;
+    color: #ffffff !important;
+    border-top: 1px solid #333 !important;
+}
+
+/* Footer Fix */
+[data-theme="dark"] footer {
+    background-color: #1a1a1a !important;
+    color: #ccc !important;
+}

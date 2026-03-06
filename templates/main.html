@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="description" content="Farm Sage - Empowering Agriculture Through Technology." />
+  <title>Farm Sage Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Favicon -->
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <link rel="stylesheet" href="/static/css/main-visibility.css" />
+  <link rel="stylesheet" href="/static/css/dashboard-responsive.css" />
+  <link rel="stylesheet" href="/static/css/translate-custom.css" />
+  <link rel="stylesheet" href="/static/css/dark-mode-fix.css" />
+  <link rel="stylesheet" href="/static/css/dashboard-enhanced.css" />
+  <link rel="stylesheet" href="/static/css/ui-polish.css" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="header-nav-wrapper">
+    <header>
+      <div class="brand">
+        <img src="/static/images/logo_new.png" alt="Farm Sage logo" class="site-logo"
+          style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 12px; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"
+          onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        <h2>Farm Sage</h2>
+      </div>
+      <div class="header-buttons">
+        <!-- Translate Widget -->
+        <!-- Translate Widget -->
+        <div class="translate-wrapper"
+          style="display: flex; align-items: center; gap: 8px; background: var(--warm-white); padding: 5px 10px; border-radius: 8px; border: 1px solid #e0e0e0;">
+          <i class="fas fa-language" style="font-size: 1.5rem; color: var(--leaf-green);"></i>
+          <div id="google_translate_element"></div>
+        </div>
+        <script src="/static/js/translate.js"></script>
+
+        <a href="cropCalendar.html" class="calendar-button" title="Crop Calendar">
+          <i class="fas fa-calendar-alt"></i> <span>Calendar</span>
+        </a>
+
+        <!-- User Profile Dropdown -->
+        <div class="user-menu-container" style="position: relative;">
+          <button class="user-menu-btn" onclick="toggleUserMenu()" aria-label="User Menu">
+            <div class="avatar-circle">
+              <i class="fas fa-user"></i>
+            </div>
+            <span class="user-name-display">Account</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="dropdown-header">
+              <p class="dropdown-user-name">Farmer</p>
+              <p class="dropdown-user-email">farmer@example.com</p>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item"><i class="fas fa-user-circle"></i> Profile</a>
+            <a href="feed-back.html" class="dropdown-item"><i class="fas fa-comment-alt"></i> Feedback</a>
+            <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item logout-item" onclick="showLogoutConfirmation()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </div>
+        </div>
+
+        <button class="theme-toggle" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun sun-icon"></i>
+          <i class="fas fa-moon moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li>
+          <a href="/crop-recommendation">🌱 Crop Recommendation</a>
+        </li>
+        <li>
+          <a href="/yield-prediction">📊 Yield Prediction</a>
+        </li>
+        <li><a href="/disease.html">🔬 Disease Prediction</a></li>
+        <li><a href="/organic.html">🌿 Organic Farming</a></li>
+        <li><a href="/farmer.html">👥 Farmer Network</a></li>
+        <li><a href="/weather.html">⛅ Weather Check</a></li>
+        <li><a href="/shopkeeper.html">🏪 Shopkeeper Listings</a></li>
+        <li><a href="/chat.html">🤖 ChatBot</a></li>
+        <li><a href="/plantation.html">🌳 Plantation</a></li>
+        <li>
+          <a href="/cropplan.html">📅 Crop Planning</a>
+        </li>
+        <li>
+          <a href="/equipment.html">🧰 Equipment Rentals</a>
+        </li>
+        <li>
+          <a href="/labour.html">⚠ Labour Alerts</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Section -->
+  <main class="dashboard-main">
+    <!-- Farmer Welcome Banner -->
+    <div class="welcome-banner" style="
+          text-align: center; 
+          margin-bottom: 2.5rem; 
+          background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+          padding: 3rem 1.5rem; 
+          border-radius: 16px;
+          border-bottom: 4px solid var(--harvest-gold);
+          box-shadow: 0 10px 20px rgba(138, 106, 75, 0.1);
+      ">
+      <h2
+        style="font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--leaf-green); margin-bottom: 0.5rem;">
+        <i class="fas fa-seedling" style="margin-right: 10px; color: var(--fresh-green);"></i>
+        Welcome to Your Farm, <span id="farmerNameDisplay">Farmer</span>
+      </h2>
+      <p style="font-size: 1.2rem; color: #555; max-width: 700px; margin: 0 auto; font-style: italic;">
+        "Cultivating the future with technology and tradition."
+      </p>
+      <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <div
+          style="background: var(--light-green); padding: 0.5rem 1rem; border-radius: 50px; color: var(--leaf-green); font-weight: 600;">
+          <i class="fas fa-sun"></i> Good Day
+        </div>
+        <div style="background: #fff3e0; padding: 0.5rem 1rem; border-radius: 50px; color: #e65100; font-weight: 600;">
+          <i class="fas fa-tractor"></i> Harvest Season
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Update name dynamically
+      const farmerName = localStorage.getItem('user_name') || 'Partner';
+      document.getElementById('farmerNameDisplay').textContent = farmerName;
+    </script>
+
+    <!-- Grid Section (Cards) -->
+    <section class="grid-container">
+      <a href="/crop-recommendation" class="grid-item">
+        <img src="/static/images/crop_v2.png" alt="Crop Recommendation" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Crop Recommendation</h3>
+          <p>
+            Find the best crop to cultivate based on your soil and weather
+            conditions using advanced AI algorithms.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">AI Powered</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/yield-prediction" class="grid-item">
+        <img src="/static/images/yield_v2.png" alt="Yield Prediction" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Yield Prediction</h3>
+          <p>
+            Predict the expected yield for different crops using advanced
+            machine learning models and historical data.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">ML Analytics</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/tools#bp" class="grid-item">
+        <img src="/static/images/chat_v2.png" alt="Business Planning & Budgeting" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Business Planning &amp; Budgeting</h3>
+          <p>
+            Estimate revenue, costs, profit, and get an action plan to improve cashflow and reduce risk.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Finance</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/disease.html" class="grid-item">
+        <img src="/static/images/disease_v2.png" alt="Disease Prediction" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Disease Prediction</h3>
+          <p>
+            Detect plant diseases early and get preventive measures and
+            treatment advice to protect your crops.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Early Detection</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/fertilizer" class="grid-item">
+        <img src="/static/images/organic_v2.png" alt="Fertilizer Recommendation" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Fertilizer Recommendation</h3>
+          <p>Get N-P-K and pH-based fertilizer guidance tailored to your crop and soil test values.</p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Soil Health</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/seedlings" class="grid-item">
+        <img src="/static/images/AgriActImg1.jpeg" alt="Seedling Classification" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Seedling Classification</h3>
+          <p>Inspect sample seedlings and follow the included notebook to run local classification models.</p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">ML Demo</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/organic.html" class="grid-item">
+        <img src="/static/images/organic_v2.png" alt="Organic Farming Guide" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Organic Farming Guide</h3>
+          <p>
+            Learn sustainable organic practices—from soil preparation to
+            eco-friendly pest control and certification processes.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Sustainable</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/weather.html" class="grid-item">
+        <img src="/static/images/weather_v2.png" alt="Weather check" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Weather Check</h3>
+          <p>
+            Check current weather of your place and weather for upcoming hours and days to plan your farming
+            practices.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Real-time</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/farmer.html" class="grid-item">
+        <img src="/static/images/farmer_v2.png" alt="Farmer Connection" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Farmer Connection</h3>
+          <p>
+            Connect with fellow farmers, share experiences, and access
+            resources to improve your farming practices.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Community</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/shopkeeper.html" class="grid-item">
+        <img src="/static/images/shopkeeper_v2.png" alt="Shopkeeper Listings" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Shopkeeper Listings</h3>
+          <p>
+            Discover local shopkeepers offering quality agricultural products
+            and services tailored to your needs.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Local Network</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/chat.html" class="grid-item">
+        <img src="/static/images/Community.jpg" alt="Community Chat" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>AI ChatBot</h3>
+          <p>
+            Get instant answers to your farming questions with our intelligent
+            chatbot. Cultivating Knowledge, Harvesting Growth.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">24/7 Support</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/plantation.html" class="grid-item">
+        <img src="/static/images/plantation_v2.png" alt="Plantation Guidance" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Plantation Guidance</h3>
+          <p>
+            Receive expert advice on plantation techniques, crop selection,
+            and sustainable farming methods.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Expert Tips</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/cropplan.html" class="grid-item">
+        <img src="/static/images/Cropplan.jpg" alt="Crop Planning" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Crop Planning</h3>
+          <p>
+            Plan your season with confidence and unlock your farm's true
+            potential for a more profitable and sustainable future.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Strategic</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/labour.html" class="grid-item">
+        <img src="/static/images/labour_v2.png" alt="Schedule Labour & Alerts" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Labour Scheduling & Alerts</h3>
+          <p>
+            Receive real-world updates related to weather, jobs, government
+            subsidies and more to optimize your operations.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Real-time</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/equipment.html" class="grid-item">
+        <img src="/static/images/loan_equipment.png" alt="Equipment Rentals" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Equipment Rentals</h3>
+          <p>
+            List and discover farm equipment available for rent near you.
+            Communication users can post listings; general users can browse.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Rentals</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="Forum/forum.html" class="grid-item">
+        <img src="/static/images/chat_v2.png" alt="Farmer Forum" loading="lazy" />
+
+        <div class="grid-item-content">
+          <h3>Farmer Forum</h3>
+          <p>
+            Connect with other farmers, share advice, and discuss tips for improving yields and efficiency.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Community</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="Crop_Prices_Tracker/templates/crop_price_tracker.html" class="grid-item">
+        <img src="/static/images/shopkeeper_v2.png" alt="Crop Price Tracker" loading="lazy" />
+        <div class="grid-item-content">
+          <h3>Crop Price Tracker</h3>
+          <p>
+            Track real-time mandi prices for crops across states and markets
+            to make informed selling decisions.
+          </p>
+          <div class="grid-item-footer">
+            <span class="feature-badge">Market Data</span>
+            <span class="arrow-icon">→</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+
+    <div class="container">
+      <header>
+        <h1>Smart Loan Guide for Farmers</h1>
+        <p>Select the type of loan you want to apply for:</p>
+      </header>
+
+      <div class="loan-cards">
+        <div class="loan-card" data-type="crop">
+          <img src="/static/images/loan_crop.png" alt="Crop Cultivation">
+          <span>Crop Cultivation</span>
+        </div>
+        <div class="loan-card" data-type="equipment">
+          <img src="/static/images/loan_equipment.png" alt="Farm Equipment">
+          <span>Farm Equipment</span>
+        </div>
+        <div class="loan-card" data-type="water">
+          <img src="/static/images/loan_water.png" alt="Water Source">
+          <span>Water Source Development</span>
+        </div>
+        <div class="loan-card" data-type="land">
+          <img src="/static/images/loan_land.png" alt="Land Purchase">
+          <span>Land Purchase</span>
+        </div>
+      </div>
+
+      <!-- Loan Guide Redirect Section -->
+      <section id="loan-guide" class="loan-guide-section">
+        <h2>Smart Loan Eligibility Guide</h2>
+        <p>Get step-by-step assistance for applying for agricultural loans.</p>
+        <div style="margin: 12px 0;">
+          <a class="btn-green" href="/tools"><i class="fas fa-toolbox"></i> Open Tools Hub</a>
+        </div>
+        <div style="margin-top: 20px;">
+          <a href="smart_loan.html" class="btn-green" id="goLoanGuide" style="margin-right: 20px;">Go to Smart
+            Loan
+            Guide</a>
+          <label for="languageSelect">Language:</label>
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+
+      </section>
+    </div>
+
+    <script>
+      document.getElementById('goLoanGuide').addEventListener('click', function (event) {
+        event.preventDefault();
+        const lang = document.getElementById('languageSelect').value;
+        window.location.href = `smart_loan.html?lang=${lang}`;
+      });
+    </script>
+  </main>
+  </nav>
+  <!-- Footer -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-box">
+          <img src="/static/images/logo_new.png" alt="Farm Sage" class="footer-logo"
+            style="width: 60px; height: auto; margin-right: 10px;">
+          <h3>Farm Sage</h3>
+        </div>
+        <p>Empowering farmers with AI-driven insights for a sustainable and profitable future.</p>
+        <div class="social-media">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><i class="fas fa-chevron-right"></i> <a href="index.html">Home</a></li>
+          <li><i class="fas fa-chevron-right"></i> <a href="main.html">Dashboard</a></li>
+          <li><i class="fas fa-chevron-right"></i> <a href="feed-back.html">Feedback</a></li>
+          <li><i class="fas fa-chevron-right"></i> <a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Tools</h4>
+        <ul>
+          <li><i class="fas fa-hammer"></i> <a href="/crop-recommendation">Crop Advisor</a></li>
+          <li><i class="fas fa-chart-line"></i> <a href="/yield-prediction">Yield Predict</a></li>
+          <li><i class="fas fa-bug"></i> <a href="/disease.html">Disease Doctor</a></li>
+          <li><i class="fas fa-cloud-sun"></i> <a href="/weather.html">Weather</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get the latest farming tips and market prices directly to your inbox.</p>
+        <form class="newsletter-form"
+          onsubmit="event.preventDefault(); Swal.fire('Subscribed!', 'Thank you for joining our community.', 'success');">
+          <div class="input-group">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+        <div class="contact-info" style="margin-top: 15px;">
+          <p><i class="fas fa-envelope"></i> support@farmsage.in</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Farm Sage. Made with <i class="fas fa-heart" style="color: #e25555;"></i> in India 🇮🇳</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/i18n.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ok = await requireAuth();
+      if (!ok) return;
+
+      const currentUser = window.authManager.getCurrentUser();
+
+      if (currentUser) {
+        const headerTitle = document.querySelector('header h2');
+        if (headerTitle) {
+          headerTitle.textContent = `Welcome, ${currentUser.fullname.split(' ')[0]}! 🌾`;
+        }
+        const dropdownName = document.querySelector('.dropdown-user-name');
+        const dropdownEmail = document.querySelector('.dropdown-user-email');
+        const dropdownRole = document.querySelector('.dropdown-user-role');
+        const nameDisplay = document.querySelector('.user-name-display');
+
+        if (dropdownName) dropdownName.textContent = currentUser.fullname;
+        if (dropdownEmail) dropdownEmail.textContent = currentUser.email;
+        if (dropdownRole) {
+          const r = (currentUser.role || '').toString().toLowerCase();
+          const label = (r === 'communication') ? 'Communication User' : 'General User';
+          dropdownRole.textContent = `Role: ${label}`;
+        }
+        if (nameDisplay) nameDisplay.textContent = currentUser.fullname.split(' ')[0];
+      }
+
+      // Role-based UI filtering removed: all users see the same UI
+    });
+
+    function toggleUserMenu() {
+      const dropdown = document.getElementById('userDropdown');
+      if (!dropdown) return;
+      dropdown.classList.toggle('active');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (event) {
+      const userMenu = document.querySelector('.user-menu-container');
+      const dropdown = document.getElementById('userDropdown');
+      if (!dropdown) return;
+      if (userMenu && !userMenu.contains(event.target)) {
+        dropdown.classList.remove('active');
+      }
+    });
+
+    async function showLogoutConfirmation() {
+      const result = await Swal.fire({
+        title: 'Confirm Logout',
+        text: 'Are you sure you want to logout?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, logout',
+        cancelButtonText: 'No'
+      });
+
+      if (result.isConfirmed) {
+        const logoutResult = await window.authManager.logout();
+        if (logoutResult.success) {
+          showAuthMessage(logoutResult.message, 'success');
+          setTimeout(() => {
+            window.location.href = '/index.html';
+          }, 600);
+        }
+      }
+    }
+
+    // Expose to inline onclick handlers
+    window.toggleUserMenu = toggleUserMenu;
+    window.showLogoutConfirmation = showLogoutConfirmation;
+  </script>
+
+
+</body>
+
+</html>

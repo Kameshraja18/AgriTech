@@ -35,3 +35,5 @@ Model: Random Forest Classifier
 Libraries: scikit-learn, pandas, joblib
 
 UI: Streamlit
+
+D:\joint\k\AgriTech'; ..\.venv\Scripts\python.exe app.py"

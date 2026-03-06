@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Sage • Smart Tools</title>
+  <meta name="robots" content="noindex,nofollow" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="/static/js/theme.js" defer></script>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px var(--shadow-light);
+      padding: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    button {
+      background: var(--primary-green);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    button:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .out {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--light-green);
+      border: 1px solid rgba(46, 125, 50, 0.25);
+      border-radius: 10px;
+      min-height: 40px;
+      white-space: pre-wrap;
+    }
+
+    .uploader {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tiny {
+      font-size: 12px;
+      opacity: .8
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="brand"><a class="logo" href="/">Farm Sage</a></div>
+      <div class="nav-buttons">
+        <div id="google_translate_element"></div>
+        <script src="translate.js"></script>
+        <a href="/" class="btn btn-secondary"><i class="fa fa-home"></i> Home</a>
+        <button class="theme-toggle btn" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun sun-icon"></i>
+          <i class="fas fa-moon moon-icon"></i>
+          <span class="theme-text">Light</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <div id="health" class="card" style="margin-bottom:16px">
+      <strong>Model status:</strong>
+      <span id="h-cr" class="tiny">Crop Rec: …</span> •
+      <span id="h-yp" class="tiny">Yield: …</span> •
+      <span id="h-dd" class="tiny">Disease: …</span> •
+      <span id="h-ai" class="tiny">AI: …</span>
+    </div>
+    <div class="grid">
+      <section class="card" id="cr">
+        <h3><i class="fa fa-seedling"></i> Crop Recommendation</h3>
+        <div class="row">
+          <input placeholder="Nitrogen (N)" id="crN" type="number" step="any" />
+          <input placeholder="Phosphorus (P)" id="crP" type="number" step="any" />
+          <input placeholder="Potassium (K)" id="crK" type="number" step="any" />
+          <input placeholder="Temperature (°C)" id="crT" type="number" step="any" />
+          <input placeholder="Humidity (%)" id="crH" type="number" step="any" />
+          <input placeholder="Soil pH" id="crPH" type="number" step="any" />
+          <input placeholder="Rainfall (mm)" id="crR" type="number" step="any" />
+        </div>
+        <button onclick="runCR()">Recommend</button>
+        <div class="hint">Tip: Use your latest soil test values for N, P, K, and pH for best results.</div>
+        <div class="out" id="crOut"></div>
+      </section>
+
+      <section class="card" id="yp">
+        <h3><i class="fa fa-chart-line"></i> Yield Prediction</h3>
+        <div class="row">
+          <select id="ypCrop">
+            <option value="">Loading crops…</option>
+          </select>
+          <input placeholder="Year" id="ypYear" type="number" />
+          <select id="ypSeason">
+            <option value="">Loading seasons…</option>
+          </select>
+          <select id="ypState">
+            <option value="">Loading states…</option>
+          </select>
+          <input placeholder="Area" id="ypArea" type="number" step="any" />
+          <input placeholder="Production" id="ypProduction" type="number" step="any" />
+          <input placeholder="Rainfall" id="ypRainfall" type="number" step="any" />
+        </div>
+        <button onclick="runYP()">Predict</button>
+        <div class="hint">Use the dropdowns for valid values as per the trained model’s encoders.</div>
+        <div class="out" id="ypOut"></div>
+      </section>
+
+      <section class="card" id="dd">
+        <h3><i class="fa fa-dna"></i> Disease Detector</h3>
+        <div class="uploader">
+          <input type="file" id="ddFile" accept="image/*" />
+          <button onclick="runDD()">Detect</button>
+        </div>
+        <div class="tiny">You can also paste a base64 image in console using api /api/tools/disease-detect</div>
+        <div class="out" id="ddOut"></div>
+      </section>
+
+      <section class="card" id="cp">
+        <h3><i class="fa fa-leaf"></i> Crop Planner</h3>
+        <div class="row">
+          <select id="cpSeason">
+            <option value="">Select season</option>
+            <option>Kharif</option>
+            <option>Rabi</option>
+            <option>Zaid</option>
+            <option>Summer</option>
+            <option>Monsoon</option>
+          </select>
+          <select id="cpSoil">
+            <option value="">Select soil type</option>
+            <option>Sandy</option>
+            <option>Loamy</option>
+            <option>Clay</option>
+            <option>Black</option>
+            <option>Alluvial</option>
+            <option>Red</option>
+          </select>
+          <select id="cpClimate">
+            <option value="">Select climate</option>
+            <option>Arid</option>
+            <option>Semi-arid</option>
+            <option>Humid</option>
+            <option>Temperate</option>
+          </select>
+          <select id="cpWater">
+            <option value="">Water availability</option>
+            <option>Low</option>
+            <option>Moderate</option>
+            <option>High</option>
+          </select>
+        </div>
+        <button onclick="runCP()">Generate Plan</button>
+        <div class="hint">We’ll return a clear plan. If AI isn’t configured, a practical offline plan is used.</div>
+        <div class="out" id="cpOut"></div>
+      </section>
+
+      <section class="card" id="bp">
+        <h3><i class="fa fa-calculator"></i> Farm Business Planning &amp; Budgeting</h3>
+        <div class="row">
+          <input placeholder="Crop (e.g., Paddy)" id="bpCrop" />
+          <input placeholder="Area (acres)" id="bpArea" type="number" step="any" />
+          <input placeholder="Expected yield (kg/acre)" id="bpYield" type="number" step="any" />
+          <input placeholder="Expected price (₹/kg)" id="bpPrice" type="number" step="any" />
+          <input placeholder="Seed cost (₹)" id="bpSeed" type="number" step="any" />
+          <input placeholder="Fertilizer cost (₹)" id="bpFert" type="number" step="any" />
+          <input placeholder="Pesticide cost (₹)" id="bpPest" type="number" step="any" />
+          <input placeholder="Labour cost (₹)" id="bpLabour" type="number" step="any" />
+          <input placeholder="Irrigation cost (₹)" id="bpWater" type="number" step="any" />
+          <input placeholder="Machinery cost (₹)" id="bpMach" type="number" step="any" />
+          <input placeholder="Transport cost (₹)" id="bpTrans" type="number" step="any" />
+          <input placeholder="Other cost (₹)" id="bpOther" type="number" step="any" />
+        </div>
+        <div class="row" style="margin-top:10px; grid-template-columns: 1fr 1fr;">
+          <button onclick="runBP()"><i class="fa fa-coins"></i> Calculate</button>
+          <button onclick="runBPPlan()" style="background: linear-gradient(135deg, #2e7d32, #1b5e20);">
+            <i class="fa fa-wand-magic-sparkles"></i> Generate Plan (AI)
+          </button>
+        </div>
+        <div class="hint">Gives a quick profit estimate and (optionally) an AI-generated action plan. If AI isn't configured, you'll still get the calculator output.</div>
+        <div class="out" id="bpOut"></div>
+      </section>
+    </div>
+  </div>
+  <script>
+    // theme toggle (share logic with index)
+    (function () {
+      const themeToggle = document.querySelector('.theme-toggle');
+      const themeText = document.querySelector('.theme-text');
+      const currentTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      if (themeText) themeText.textContent = currentTheme === 'dark' ? 'Dark' : 'Light';
+      themeToggle?.addEventListener('click', () => {
+        const t = document.documentElement.getAttribute('data-theme');
+        const n = t === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', n);
+        localStorage.setItem('theme', n);
+        if (themeText) themeText.textContent = n === 'dark' ? 'Dark' : 'Light';
+      });
+    })();
+    async function refreshHealth() {
+      try {
+        const r = await fetch('/api/tools/health');
+        const j = await r.json();
+        const tag = (ok) => ok ? '✅' : '⚠️';
+        h_cr.textContent = `Crop Rec: ${tag(j.crop_recommendation_loaded)}`;
+        h_yp.textContent = `Yield: ${tag(j.yield_prediction_loaded)}`;
+        h_dd.textContent = `Disease: ${tag(j.disease_detector_loaded)}`;
+        h_ai.textContent = `AI: ${tag(j.ai_client)}`;
+      } catch (e) {
+        health.textContent = 'Model status: unavailable';
+      }
+    }
+    refreshHealth();
+    async function runCR() {
+      const body = {
+        N: crN.value, P: crP.value, K: crK.value,
+        temperature: crT.value, humidity: crH.value, ph: crPH.value, rainfall: crR.value
+      };
+      crOut.textContent = 'Running...';
+      try {
+        const r = await fetch('/api/tools/crop-recommendation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        crOut.textContent = j.crop ? ('Recommended crop: ' + j.crop) : (j.error || JSON.stringify(j));
+      } catch (e) { crOut.textContent = String(e); }
+    }
+    async function runYP() {
+      const body = {
+        crop: (ypCrop.value || '').trim(), year: ypYear.value, season: (ypSeason.value || '').trim(), state: (ypState.value || '').trim(),
+        area: ypArea.value, rainfall: ypRainfall.value, production: ypProduction.value
+      };
+      ypOut.textContent = 'Running...';
+      try {
+        const r = await fetch('/api/tools/yield-prediction', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        ypOut.textContent = j.success ? ('Predicted yield: ' + j.prediction) : (j.error || JSON.stringify(j));
+      } catch (e) { ypOut.textContent = String(e); }
+    }
+    async function runDD() {
+      const f = ddFile.files[0];
+      if (!f) { ddOut.textContent = 'Choose an image.'; return; }
+      const form = new FormData();
+      form.append('file', f);
+      ddOut.textContent = 'Uploading...';
+      try {
+        const r = await fetch('/api/tools/disease-detect', { method: 'POST', body: form });
+        const j = await r.json();
+        ddOut.textContent = j.prediction ? (j.prediction + ' — ' + (j.description || '')) : (j.error || JSON.stringify(j));
+      } catch (e) { ddOut.textContent = String(e); }
+    }
+    async function runCP() {
+      const body = { data: { season: (cpSeason.value || '').trim(), soil_type: (cpSoil.value || '').trim(), climate: (cpClimate.value || '').trim(), water_availability: (cpWater.value || '').trim() } };
+      cpOut.textContent = 'Asking AI...';
+      try {
+        const r = await fetch('/api/tools/crop-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json();
+        cpOut.textContent = j.raw ? j.raw : (j.predicted_crop ? ('Predicted: ' + j.predicted_crop + '\n' + j.title) : (j.error || JSON.stringify(j)));
+      } catch (e) { cpOut.textContent = String(e); }
+    }
+
+    function _n(v){
+      const x = parseFloat(String(v ?? '').trim());
+      return Number.isFinite(x) ? x : 0;
+    }
+
+    function _fmt(n){
+      try {
+        return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(n);
+      } catch {
+        return String(Math.round(n * 100) / 100);
+      }
+    }
+
+    function runBP() {
+      const crop = (bpCrop.value || '').trim() || 'Crop';
+      const area = _n(bpArea.value);
+      const ypa = _n(bpYield.value);
+      const price = _n(bpPrice.value);
+
+      const revenue = Math.max(0, area) * Math.max(0, ypa) * Math.max(0, price);
+      const costs = _n(bpSeed.value) + _n(bpFert.value) + _n(bpPest.value) + _n(bpLabour.value) + _n(bpWater.value) + _n(bpMach.value) + _n(bpTrans.value) + _n(bpOther.value);
+      const profit = revenue - costs;
+      const margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+
+      bpOut.textContent =
+        `${crop} budget (quick estimate)\n` +
+        `Revenue: ₹${_fmt(revenue)}\n` +
+        `Total costs: ₹${_fmt(costs)}\n` +
+        `Estimated profit: ₹${_fmt(profit)}\n` +
+        `Profit margin: ${_fmt(margin)}%\n\n` +
+        `Tip: If you share your district/state and season in Chat Settings, AI plans become more accurate.`;
+    }
+
+    async function runBPPlan(){
+      runBP();
+      const crop = (bpCrop.value || '').trim() || 'Paddy';
+      const area = _n(bpArea.value);
+      const ypa = _n(bpYield.value);
+      const price = _n(bpPrice.value);
+      const seed = _n(bpSeed.value);
+      const fert = _n(bpFert.value);
+      const pest = _n(bpPest.value);
+      const labour = _n(bpLabour.value);
+      const water = _n(bpWater.value);
+      const mach = _n(bpMach.value);
+      const trans = _n(bpTrans.value);
+      const other = _n(bpOther.value);
+
+      bpOut.textContent += `\n\nGenerating plan with AI…`;
+      try {
+        const msg =
+          `Create a practical farm business plan and budget review for a farmer in India.\n` +
+          `Crop: ${crop}\nArea: ${area} acres\nExpected yield: ${ypa} kg/acre\nExpected price: ₹${price}/kg\n` +
+          `Costs (₹): seed=${seed}, fertilizer=${fert}, pesticide=${pest}, labour=${labour}, irrigation=${water}, machinery=${mach}, transport=${trans}, other=${other}.\n` +
+          `Output: (1) budget sanity check, (2) break-even price/yield, (3) 5 cost-saving ideas, (4) 5 risk items + mitigations, (5) a simple month-by-month cashflow outline. Use bullets and keep it concise.`;
+
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const j = await r.json();
+        if (j && j.reply){
+          bpOut.textContent = bpOut.textContent.replace(/\n\nGenerating plan with AI…$/, '') + `\n\nAI Plan\n${j.reply}`;
+        } else {
+          bpOut.textContent += `\nAI unavailable right now.`;
+        }
+      } catch (e){
+        bpOut.textContent += `\nAI error: ${String(e)}`;
+      }
+    }
+
+    // Populate Yield dropdowns from model encoders
+    async function loadYieldMeta() {
+      try {
+        const r = await fetch('/api/tools/yield-meta');
+        const j = await r.json();
+        if (!j.loaded) return;
+        const fill = (sel, arr, label) => {
+          const el = document.getElementById(sel);
+          if (!el) return;
+          el.innerHTML = '<option value="">Select ' + label + '</option>' + (arr || []).map(v => `<option>${v}</option>`).join('');
+        };
+        fill('ypCrop', j.crops, 'crop');
+        fill('ypSeason', j.seasons, 'season');
+        fill('ypState', j.states, 'state');
+      } catch (e) { /* ignore */ }
+    }
+    loadYieldMeta();
+  </script>
+</body>
+
+</html>

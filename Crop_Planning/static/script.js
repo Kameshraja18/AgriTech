@@ -20,52 +20,31 @@ document.addEventListener("DOMContentLoaded", () => {
       data[key] = el.type === "number" ? parseFloat(value) : value;
     });
 
-    // Show loading message
+    // Show loading message while backend processes
     displayLoading();
 
-    // Generate a prompt for the Gemini API
-    const prompt = `Act as an expert agricultural AI. Based on the following farm conditions, recommend the best crop and provide a detailed farming guide.
-        - Soil pH: ${data.pH}
-        - Temperature: ${data.Temperature}°C
-        - Rainfall: ${data.Rainfall} mm
-        - Soil Type: ${data.Soil_Type}
-        - Season: ${data.Season}
-        - Market Demand: ${data.Market_Demand}
-        - Fertilizer Used: ${data.Fertilizer_Used}
-        - Pest Issue: ${data.Pest_Issue}
-        - Irrigation Method: ${data.Irrigation_Method}
-
-        Provide the response in a JSON format with the following schema. Use natural language and markdown formatting (like **bold** or lists) where appropriate for readability.
-        
-        {
-          "crop": "Recommended Crop Name",
-          "guide": {
-            "title": "Farming Guide for [Crop Name]",
-            "timeline": "Detailed timeline (e.g., planting season, harvest time).",
-            "how_to_plant": "Step-by-step instructions on how to plant the crop.",
-            "fertilizer": "A plan for fertilizer application.",
-            "ideal_rainfall": "The ideal rainfall amount and schedule.",
-            "post_harvest": "Instructions for post-harvest care and storage."
-          }
-        }
-        `;
-
     try {
-      // Make the API call to Gemini
-      const result = await generateContentWithRetry(prompt);
+      const resp = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data }),
+      });
 
-      // Check for valid response structure
-      if (result && result.crop && result.guide) {
+      if (!resp.ok) {
+        const err = await resp.json();
+        throw new Error(err.error || "Server error");
+      }
+
+      const result = await resp.json();
+      if (result.crop && result.guide) {
         displayResultAndGuide(result.crop, result.guide);
       } else {
-        displayError(
-          "Failed to get a valid response from the AI. Please try again."
-        );
+        displayError("Unexpected response structure from server.");
       }
     } catch (error) {
-      console.error("Error calling Gemini API:", error);
+      console.error("Prediction error:", error);
       displayError(
-        "Could not connect to the AI service. Please check your network connection."
+        "Could not obtain a plan. Please try again or contact support."
       );
     }
   });
@@ -75,72 +54,8 @@ document.addEventListener("DOMContentLoaded", () => {
    * @param {string} prompt The text prompt for the model.
    * @returns {Promise<object>} The parsed JSON response.
    */
-  async function generateContentWithRetry(prompt, retries = 3, delay = 1000) {
-    let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
-    const payload = {
-      contents: chatHistory,
-      generationConfig: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: "OBJECT",
-          properties: {
-            crop: { type: "STRING" },
-            guide: {
-              type: "OBJECT",
-              properties: {
-                title: { type: "STRING" },
-                timeline: { type: "STRING" },
-                how_to_plant: { type: "STRING" },
-                fertilizer: { type: "STRING" },
-                ideal_rainfall: { type: "STRING" },
-                post_harvest: { type: "STRING" },
-              },
-            },
-          },
-        },
-      },
-    };
-
-    const apiKey = "";
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-    for (let i = 0; i < retries; i++) {
-      try {
-        const response = await fetch(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        if (response.status === 429 && i < retries - 1) {
-          await new Promise((res) => setTimeout(res, delay));
-          delay *= 2; // Exponential backoff
-          continue;
-        }
-
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(`API error: ${JSON.stringify(errorData)}`);
-        }
-
-        const result = await response.json();
-        const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!jsonText) {
-          throw new Error("Invalid response format from API.");
-        }
-
-        return JSON.parse(jsonText);
-      } catch (error) {
-        if (i === retries - 1) {
-          console.error(
-            "Failed to generate content after multiple retries:",
-            error
-          );
-          throw error;
-        }
-      }
-    }
-  }
+  // the previous direct Gemini call implementation is no longer used
+  // API key is kept on the server so frontend does not expose it.
 
   /**
    * Displays a loading message in the result container.

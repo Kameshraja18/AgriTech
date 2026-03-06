@@ -1,112 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="../images/logo.png">
-  <meta charset="UTF-8" />
-  <title>Farmer Forum</title>
-  <link rel="icon" type="image/png" href="/AgriTech/images/logo.png">
-  <link rel="stylesheet" href="farmer.css" />
-  <link rel="stylesheet" href="../theme.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community Forum — Farm Assist</title>
+  <link rel="stylesheet" href="/static/site/Forum/forum.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-  body {
-    font-family: Arial, sans-serif;
-    margin: 30px;
-    background-color: var(--bg-secondary, #f7f7f7);
-    color: var(--text-primary, #333);
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-
-  h1, h2 {
-    color: var(--text-primary, #2c3e50);
-  }
-
-
-  form {
-    margin-bottom: 20px;
-    background: var(--bg-primary, white);
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px var(--shadow-light, rgba(0, 0, 0, 0.1));
-  }
-
-
-  input[type="text"],
-  textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    resize: vertical;
-    background: var(--bg-primary, white);
-    color: var(--text-primary, #333);
-  }
-
-
-  button {
-    padding: 10px 20px;
-    background-color: #2ecc71;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-
-  button:hover {
-    background-color: #27ae60;
-  }
-
-
-  .forum-post {
-    background: var(--bg-primary, white);
-    margin-bottom: 10px;
-    padding: 15px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-  }
-
-
-  .forum-post strong {
-    color: #34495e;
-  }
-</style>
-
-
+    /* small page-level safety styles to avoid layout shift during load */
+    body { margin:0; background:#0f1724; color:#e6eef8; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+    .container { max-width:1100px; margin:24px auto; padding:16px; }
+  </style>
 </head>
 <body>
-  <h1>Farmer Forum</h1>
-  
-  <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
-    <button class="theme-toggle" aria-label="Toggle dark/light mode" style="background: rgba(46, 125, 50, 0.1); border: 1px solid rgba(46, 125, 50, 0.3); color: #2e7d32; padding: 8px 12px; border-radius: 20px; font-size: 12px;">
-      <i class="fas fa-sun sun-icon"></i>
-      <i class="fas fa-moon moon-icon"></i>
-      <span class="theme-text">Light</span>
-    </button>
+  <div class="container">
+    <header class="header">
+      <div class="logo">Farm Assist Community</div>
+      <div class="actions">
+        <input id="q" class="input" placeholder="Search posts" />
+        <select id="sort" class="input"><option value="new">Newest</option><option value="old">Oldest</option><option value="mostvoted">Most voted</option></select>
+        <select id="categoryFilter" class="input"><option value="all">All categories</option><option value="popular">🌟 Most Popular</option><option value="general">🌾 General</option><option value="pests">🐛 Pests & Disease</option><option value="soil">💧 Soil & Fertilizer</option><option value="market">🧾 Market</option></select>
+        <input id="authorFilter" class="input" placeholder="Author" />
+        <button id="doSearch" class="btn btn-primary">Search</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <div class="card new-post">
+          <h3>New Post</h3>
+          <input id="author" placeholder="Your name (optional)" class="input" />
+          <input id="title" maxlength="120" placeholder="Title" class="input" />
+          <select id="category" class="input"><option value="general">General</option><option value="pests">Pests & Disease</option><option value="soil">Soil & Fertilizer</option><option value="market">Market Prices</option></select>
+          <textarea id="content" rows="6" class="input" placeholder="Write your post... (include crop and location for better replies)"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px"><button id="postBtn" class="btn btn-primary">Post</button><button id="clearBtn" class="btn">Clear</button></div>
+          <div id="draftStatus" class="small muted" style="margin-top:8px"></div>
+          <div id="status" class="small muted"></div>
+        </div>
+
+        <section id="forumPosts" class="posts">Loading posts…</section>
+
+        <div class="pager-controls">
+          <button id="prevBtn" class="btn">Prev</button>
+          <div id="pageButtons" class="page-buttons"></div>
+          <button id="nextBtn" class="btn">Next</button>
+          <span class="muted">Page <span id="pageNum">1</span> of <span id="pageTotal">1</span></span>
+        </div>
+      </main>
+
+      <aside class="sidebar">
+        <div class="card sidebar-section">
+          <h4 class="small">Community Stats</h4>
+          <div id="statCount" class="small">Loading...</div>
+          <div id="topAuthors" class="small"></div>
+        </div>
+        <div class="card sidebar-section">
+          <h4 class="small">Quick Filters</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="document.getElementById('categoryFilter').value='popular'">🌟 Most Popular</button>
+            <button class="btn" onclick="document.getElementById('categoryFilter').value='general'">🌾 General</button>
+            <button class="btn" onclick="document.getElementById('categoryFilter').value='pests'">🐛 Pests & Disease</button>
+            <button class="btn" onclick="document.getElementById('categoryFilter').value='soil'">💧 Soil & Fertilizer</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Modal for viewing a post -->
+    <div id="postModal" class="modal" style="display:none;">
+      <div class="modal-inner card">
+        <button id="closeModal" class="modal-close">×</button>
+        <h3 id="modalTitle"></h3>
+        <div id="modalMeta" class="muted small"></div>
+        <div id="modalBody"></div>
+        <div style="margin-top:12px;text-align:right">
+          <button id="modalDelete" class="btn btn-danger" data-id="">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toastContainer" aria-live="polite" style="position:fixed;right:16px;bottom:16px;z-index:9999"></div>
+
   </div>
 
-  <a href="../main.html" style="text-decoration: none;">
-  <button type="button">Back to Main Page</button>
-</a>
-
-
-  <form id="forumForm">
-    <input type="text" name="name" placeholder="Your Name" required />
-    <textarea name="message" placeholder="Share your experience..." required></textarea>
-    <button type="submit">Post</button>
-  </form>
-
-
-  <h2>Recent Posts</h2>
-  <div id="forumPosts"></div>
-
-
-  <script src="forum.js"></script>
-  <script src="../theme.js"></script>
+  <script src="/static/site/Forum/forum.bundle.js"></script>
+  <script src="/theme.js"></script>
 </body>
 </html>
-
-
-

@@ -35,17 +35,28 @@ def validate_required_fields(required_fields):
     return decorator
 
 def validate_user_data(data):
-    """Validate user input data"""
-    required_fields = ['season', 'soil_type', 'climate', 'water_availability']
+    """Validate user input data coming from the crop planner form."""
+    # These keys correspond to the names used in the HTML form.
+    required_fields = [
+        'Season',
+        'Soil_Type',
+        'pH',
+        'Temperature',
+        'Rainfall',
+        'Market_Demand',
+        'Fertilizer_Used',
+        'Pest_Issue',
+        'Irrigation_Method',
+    ]
     for field in required_fields:
-        if field not in data or not data[field].strip():
+        # numbers are converted before sending but keep this generic
+        if field not in data or str(data[field]).strip() == "":
             return False, f"Missing required field: {field}"
-    
-    # Validate field lengths
+
+    # Validate field lengths on string values
     for field, value in data.items():
-        if len(value) > 100:
+        if isinstance(value, str) and len(value) > 100:
             return False, f"{field} too long (max 100 characters)"
-    
     return True, "Valid"
 
 try:
@@ -67,24 +78,24 @@ def get_ai_prediction_and_guide(user_data):
     if not genai_model:
         return json.dumps({"error": "AI model is not configured."})
 
-    # Sanitize user data before sending to AI
-    sanitized_data = {k: sanitize_input(v, 100) for k, v in user_data.items()}
+    # Sanitize user data before sending to AI (convert all values to string first)
+    sanitized_data = {k: sanitize_input(str(v), 100) for k, v in user_data.items()}
     conditions = ", ".join([f"{key.replace('_', ' ')}: {value}" for key, value in sanitized_data.items()])
 
-    # FINAL, MOST STRICT PROMPT
+    # The prompt now heightens use of the submitted form fields and returns a structure
     prompt = f"""
     You are a JSON API that provides agricultural advice.
     Your entire response MUST be a single, valid JSON object and nothing else.
-    
+
     Analyze these farming conditions: {conditions}
-    
-    1.  Determine the single best crop that is appropriate for the "Season" provided.
-    2.  Generate a farming guide for that crop. **IMPORTANT: For any lists or steps, use the newline character `\\n` to separate items.**
-    
-    Return a single JSON object with these exact keys: 
-    "predicted_crop", "title", "how_to_plant", "fertilizer", "timeline", "ideal_rainfall", "post_harvest".
+
+    1. Determine the single best crop that matches the provided conditions.
+    2. Generate a farming guide for the selected crop. For any lists or steps, use the newline character `\\n` to separate items.
+
+    Return a JSON object with these exact keys:
+    "predicted_crop","title","how_to_plant","fertilizer","timeline","ideal_rainfall","post_harvest".
     """
-    
+
     try:
         response = genai_model.generate_content(prompt)
         return response.text
@@ -112,17 +123,26 @@ def predict():
         if not is_valid:
             return jsonify({'error': message}), 400
         
-        # Sanitize user data
-        sanitized_data = {k: sanitize_input(v, 100) for k, v in user_input_data.items()}
+        # Sanitize user data (convert everything to string first)
+        sanitized_data = {k: sanitize_input(str(v), 100) for k, v in user_input_data.items()}
         
         raw_ai_response = get_ai_prediction_and_guide(sanitized_data)
         cleaned_json_string = clean_ai_response(raw_ai_response)
 
         try:
             ai_response_data = json.loads(cleaned_json_string)
+            # reshape response to match front-end expectations
+            guide_obj = {
+                'title': ai_response_data.get('title', ''),
+                'timeline': ai_response_data.get('timeline', ''),
+                'how_to_plant': ai_response_data.get('how_to_plant', ''),
+                'fertilizer': ai_response_data.get('fertilizer', ''),
+                'ideal_rainfall': ai_response_data.get('ideal_rainfall', ''),
+                'post_harvest': ai_response_data.get('post_harvest', ''),
+            }
             return jsonify({
                 'crop': ai_response_data.get('predicted_crop', 'Unknown'),
-                'guide_json_string': cleaned_json_string
+                'guide': guide_obj
             })
         except json.JSONDecodeError:
             return jsonify({'error': 'The AI returned an invalid response. Please try again.'}), 500

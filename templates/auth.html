@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Sage - Login / Sign Up</title>
+    <link href="/static/css/theme.css" rel="stylesheet" />
+    <link href="/static/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="/static/js/auth.js"></script>
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            /* Using global theme vars via style.css, but with a specific farming overlay */
+            background: linear-gradient(rgba(29, 62, 45, 0.8), rgba(45, 106, 79, 0.7)), url('/static/images/hero-background.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            /* Solid White for readability */
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            color: var(--text-primary);
+            /* Dark text on white card */
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Gold Accent Top */
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .auth-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            background: var(--bg-primary);
+            /* Warm white */
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: white;
+            box-shadow: 0 0 0 4px var(--light-green);
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 1rem;
+            top: 2.5rem;
+            color: var(--primary-green);
+            opacity: 0.7;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-green);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(45, 106, 79, 0.2);
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-auth:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(45, 106, 79, 0.3);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-switch a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* Account-type UI removed: single-login access */
+
+        .error-message,
+        .success-message {
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: #991b1b;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            color: #166534;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <!-- Sign In Form -->
+        <div id="signin-card" class="auth-card">
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Access your Farm Sage dashboard</p>
+            </div>
+
+            <form id="signin-form" onsubmit="handleSignIn(event)">
+                <div id="signin-error" class="error-message"></div>
+                <div id="signin-success" class="success-message"></div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signin-email" placeholder="farmer@example.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signin-password" placeholder="Enter your password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    Sign In <span class="loader" id="signin-loader"></span>
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account? <a onclick="toggleAuth('signup')">Sign Up</a>
+            </div>
+            <div class="auth-switch">
+                <a href="/" style="font-size: 0.8rem; opacity: 0.7;">Back to Home</a>
+            </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="signup-card" class="auth-card" style="display: none;">
+            <div class="auth-header">
+                <h2>Join Farm Sage</h2>
+                <p>Start your smart farming journey</p>
+            </div>
+
+            <form id="signup-form" onsubmit="handleSignUp(event)">
+                <div id="signup-error" class="error-message"></div>
+                <div id="signup-success" class="success-message"></div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" placeholder="John Doe" required>
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" placeholder="farmer@example.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required
+                        minlength="6">
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    Create Account <span class="loader" id="signup-loader"></span>
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                Already have an account? <a onclick="toggleAuth('signin')">Sign In</a>
+            </div>
+            <div class="auth-switch">
+                <a href="/" style="font-size: 0.8rem; opacity: 0.7;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAuth(mode) {
+            const signinCard = document.getElementById('signin-card');
+            const signupCard = document.getElementById('signup-card');
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+
+            // Clear messages and inputs
+            document.querySelectorAll('.error-message, .success-message').forEach(el => el.style.display = 'none');
+            signinForm.reset();
+            signupForm.reset();
+
+            if (mode === 'signup') {
+                signinCard.style.display = 'none';
+                signupCard.style.display = 'block';
+                // Add fade in animation class if desired
+            } else {
+                signupCard.style.display = 'none';
+                signinCard.style.display = 'block';
+            }
+        }
+
+        async function handleSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+            const btn = e.target.querySelector('button');
+            const loader = document.getElementById('signin-loader');
+            const errorEl = document.getElementById('signin-error');
+
+            loader.style.display = 'inline-block';
+            btn.disabled = true;
+            errorEl.style.display = 'none';
+
+            try {
+                // Use client-side auth manager
+                const result = await window.authManager.login(email, password);
+
+                if (result.success) {
+                    showAuthMessage(result.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = '/main.html';
+                    }, 1000);
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (err) {
+                errorEl.textContent = err.message || 'Login failed';
+                errorEl.style.display = 'block';
+            } finally {
+                loader.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+
+        async function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const btn = e.target.querySelector('button');
+            const loader = document.getElementById('signup-loader');
+            const errorEl = document.getElementById('signup-error');
+            const successEl = document.getElementById('signup-success');
+
+            loader.style.display = 'inline-block';
+            btn.disabled = true;
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+
+            try {
+                // Use client-side auth manager
+                const result = await window.authManager.register({
+                    fullname: name,
+                    email: email,
+                    password: password
+                });
+
+                if (result.success) {
+                    successEl.textContent = 'Account created successfully! Signing you in...';
+                    successEl.style.display = 'block';
+
+                    // Auto login after signup
+                    setTimeout(() => {
+                        window.authManager.login(email, password).then((loginResult) => {
+                            if (loginResult.success) {
+                                window.location.href = '/main.html';
+                            } else {
+                                toggleAuth('signin');
+                            }
+                        });
+                    }, 1500);
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (err) {
+                errorEl.textContent = err.message || 'Signup failed';
+                errorEl.style.display = 'block';
+            } finally {
+                loader.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

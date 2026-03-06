@@ -11,8 +11,17 @@ matplotlib
 seaborn
 joblib
 google-generativeai
+google-genai
 flask-cors
 python-dotenv==1.0.0
+Pillow
+torch
+torchvision
+
+# Auth + DB
+pymongo
+flask-bcrypt
+PyJWT
  
 # Security dependencies
 bcrypt==4.0.1

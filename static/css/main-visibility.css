@@ -1,0 +1,204 @@
+/* Main Dashboard Page - Enhanced Visibility */
+
+/* Dashboard Background */
+body {
+    background: #fdfaf6 !important;
+}
+
+[data-theme="dark"] body {
+    background: #1b262c !important;
+}
+
+/* Header Improvements */
+header {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 2px solid var(--primary-green);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] header {
+    background: rgba(27, 38, 44, 0.98) !important;
+    border-bottom-color: var(--secondary-green);
+}
+
+header h2 {
+    color: var(--primary-green) !important;
+}
+
+[data-theme="dark"] header h2 {
+    color: var(--secondary-green) !important;
+}
+
+/* Navigation Sidebar */
+nav {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-right: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] nav {
+    background: rgba(36, 52, 61, 0.95) !important;
+}
+
+nav a {
+    color: var(--text-primary) !important;
+    transition: all 0.2s ease;
+}
+
+nav a:hover {
+    background: var(--light-green) !important;
+    color: var(--primary-green) !important;
+}
+
+[data-theme="dark"] nav a:hover {
+    background: var(--dark-green) !important;
+    color: var(--secondary-green) !important;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95)) !important;
+    border: 2px solid var(--primary-green);
+    box-shadow: 0 10px 30px rgba(45, 106, 79, 0.15) !important;
+}
+
+[data-theme="dark"] .welcome-banner {
+    background: linear-gradient(to bottom, rgba(36, 52, 61, 0.98), rgba(36, 52, 61, 0.95)) !important;
+    border-color: var(--secondary-green);
+}
+
+.welcome-banner h2 {
+    color: var(--primary-green) !important;
+}
+
+[data-theme="dark"] .welcome-banner h2 {
+    color: var(--secondary-green) !important;
+}
+
+.welcome-banner p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .welcome-banner p {
+    color: var(--text-secondary) !important;
+}
+
+/* Grid Cards */
+.grid-card {
+    background: white !important;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    transition: all 0.3s ease;
+}
+
+.grid-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(45, 106, 79, 0.15) !important;
+    border-color: var(--primary-green);
+}
+
+[data-theme="dark"] .grid-card {
+    background: #24343d !important;
+    border-color: #37474f;
+}
+
+[data-theme="dark"] .grid-card:hover {
+    background: #30414d !important;
+    border-color: var(--secondary-green);
+}
+
+.grid-card h3 {
+    color: var(--primary-green) !important;
+}
+
+[data-theme="dark"] .grid-card h3 {
+    color: var(--secondary-green) !important;
+}
+
+.grid-card p {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .grid-card p {
+    color: var(--text-muted) !important;
+}
+
+/* Buttons */
+.cta-button,
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green)) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+}
+
+.cta-button:hover,
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 106, 79, 0.4);
+}
+
+/* Footer */
+.site-footer {
+    background: linear-gradient(135deg, #1b4332, #2d6a4f) !important;
+    color: white !important;
+    border-top: 3px solid var(--accent-green);
+}
+
+.site-footer h4 {
+    color: var(--accent-green) !important;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-footer a:hover {
+    color: white !important;
+}
+
+/* Scroll to Top Button */
+.scroll-to-top {
+    background: var(--primary-green) !important;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+}
+
+.scroll-to-top:hover {
+    background: var(--dark-green) !important;
+}
+
+/* Loading States */
+.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+[data-theme="dark"] .loading {
+    background: linear-gradient(90deg, #2a3a44 25%, #1f2d36 50%, #2a3a44 75%);
+    background-size: 200% 100%;
+}
+
+/* Improve text readability */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* High contrast focus states for accessibility */
+*:focus-visible {
+    outline: 3px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] *:focus-visible {
+    outline-color: var(--secondary-green);
+}

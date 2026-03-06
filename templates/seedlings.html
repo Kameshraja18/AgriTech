@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plant Seedlings Classification</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+  <main style="max-width:900px;margin:2rem auto;padding:1rem;">
+    <h2>Plant Seedlings Classification (Demo)</h2>
+    <p>This demo shows sample images from the `Plant Seedlings Classification` dataset. Model inference isn't bundled here — use the notebook in the project folder to run training or inference locally.</p>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+      <img src="/seedlings/image/plant1.jpg" alt="seedling1" style="width:260px;border:1px solid #ddd;border-radius:6px;" />
+      <img src="/seedlings/image/plant2.png" alt="seedling2" style="width:260px;border:1px solid #ddd;border-radius:6px;" />
+      <img src="/seedlings/image/Screenshot 2025-09-02 130327.png" alt="conf" style="width:260px;border:1px solid #ddd;border-radius:6px;" />
+    </div>
+
+    <section style="margin-top:18px;">
+      <h3>Run locally</h3>
+      <p>Open the notebook at <code>Plant Seedlings Classification/Model/Plant_seedlings_classification.ipynb</code> to run training or inference. To integrate a web inference endpoint, export a saved model and add a small `/api/seedlings/predict` route that loads the model and accepts an image upload.</p>
+    </section>
+  </main>
+</body>
+</html>

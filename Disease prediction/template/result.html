@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="icon" type="image/png" href="/AgriTech/images/logo.png">
+  <link rel="icon" type="image/png" href="/images/logo_new.png">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plant Disease Analysis Results - PlantCare AI</title>
-    <link rel="icon" type="image/png" href="/AgriTech/images/logo.png">
+  <link rel="icon" type="image/png" href="/images/logo_new.png">
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
@@ -91,10 +91,10 @@
                   <div
                     class="confidence-fill"
                     id="confidence-fill"
-                    style="width: 87%"
+                    style="width: {{ confidence | default(87) }}%"
                   ></div>
                 </div>
-                <span class="confidence-text">87%</span>
+                <span class="confidence-text">{{ "%.1f"|format(confidence | default(87)) }}%</span>
               </div>
             </div>
 

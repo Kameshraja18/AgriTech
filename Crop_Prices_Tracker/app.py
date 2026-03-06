@@ -10,7 +10,7 @@ API_URL = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070
 API_PARAMS = {
     "api-key": "579b464db66ec23bdd000001c43ef34767ce496343897dfb1893102b",
     "format": "json",
-    "limit": 1000
+    "limit": 10000
 }
 
 # Input validation helper functions

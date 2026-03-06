@@ -3,6 +3,8 @@ from flask_cors import CORS
 import re
 from functools import wraps
 import json
+import uuid
+from datetime import datetime
 
 app = Flask(__name__)
 CORS(app)  # Allow frontend (Live Server) to call API
@@ -20,28 +22,30 @@ def validate_required_fields(required_fields):
     def decorator(f):
         @wraps(f)
         def decorated_function(*args, **kwargs):
+            payload = request.get_json(silent=True) or {}
             for field in required_fields:
-                if field not in request.get_json() or not request.get_json()[field].strip():
+                # only require non-empty strings for required fields
+                if field not in payload or not isinstance(payload[field], str) or not payload[field].strip():
                     return jsonify({'error': f'Missing required field: {field}'}), 400
             return f(*args, **kwargs)
         return decorated_function
     return decorator
 
 def validate_post_data(data):
-    """Validate forum post data"""
-    required_fields = ['title', 'content', 'author']
+    """Validate forum post data. `author` is optional."""
+    required_fields = ['title', 'content']
     for field in required_fields:
-        if field not in data or not data[field].strip():
+        if field not in data or not isinstance(data[field], str) or not data[field].strip():
             return False, f"Missing required field: {field}"
-    
+
     # Validate field lengths
-    if len(data['title']) > 200:
+    if len(data.get('title', '')) > 200:
         return False, "Title too long (max 200 characters)"
-    if len(data['content']) > 5000:
+    if len(data.get('content', '')) > 5000:
         return False, "Content too long (max 5000 characters)"
-    if len(data['author']) > 100:
+    if data.get('author') and len(data.get('author', '')) > 100:
         return False, "Author name too long (max 100 characters)"
-    
+
     return True, "Valid"
 
 forum_posts = []
@@ -60,10 +64,11 @@ def forum_api():
             
             # Sanitize inputs
             sanitized_data = {
+                '_id': str(uuid.uuid4()),
                 'title': sanitize_input(data.get('title', ''), 200),
                 'content': sanitize_input(data.get('content', ''), 5000),
                 'author': sanitize_input(data.get('author', ''), 100),
-                'timestamp': data.get('timestamp', '')
+                'timestamp': data.get('timestamp') or datetime.utcnow().isoformat() + 'Z'
             }
             
             # Validate data
@@ -73,8 +78,8 @@ def forum_api():
             
             # Add to posts (in a real app, this would go to a database)
             forum_posts.append(sanitized_data)
-            
-            return jsonify({"status": "success", "message": "Post created successfully"}), 201
+
+            return jsonify({"status": "success", "message": "Post created successfully", "post": sanitized_data}), 201
         else:
             return jsonify(forum_posts)
             

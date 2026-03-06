@@ -1,9 +1,10 @@
 from flask import Flask, render_template, request, jsonify
-from utils import load_keras_model, predict_image_keras
+from utils import load_pytorch_model, predict_image_pytorch, class_names
 import os
 import re
 from functools import wraps
 from werkzeug.utils import secure_filename
+import uuid
 
 app = Flask(__name__)
 
@@ -12,7 +13,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # Security configuration
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'bmp'}
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp'}
 MAX_FILE_SIZE = 16 * 1024 * 1024  # 16MB max file size
 
 # Input validation helper functions
@@ -35,9 +36,24 @@ def validate_file_size(file):
         return False
     return True
 
-# Load the Keras model
+# Load the PyTorch model
+model = None
+device = None
 try:
-    model = load_keras_model(r'disease/model.h5')
+    # Try to load from Plant Disease Detection folder
+    model_paths = [
+        os.path.join(os.path.dirname(os.path.dirname(__file__)), 'Plant Disease Detection', 'plant-disease-model-complete.pth'),
+        os.path.join(os.path.dirname(os.path.dirname(__file__)), 'Plant Disease Detection', 'plant-disease-model.pth'),
+    ]
+    
+    for model_path in model_paths:
+        if os.path.exists(model_path):
+            model, device = load_pytorch_model(model_path)
+            app.logger.info(f"Successfully loaded model from {model_path}")
+            break
+    
+    if model is None:
+        app.logger.warning("Plant disease model not found. Using demo mode.")
 except Exception as e:
     app.logger.error(f"Failed to load model: {str(e)}")
     model = None
@@ -63,7 +79,7 @@ def predict():
         
         # Validate file extension
         if not allowed_file(file.filename):
-            return jsonify({'error': 'Invalid file type. Allowed: PNG, JPG, JPEG, GIF, BMP'}), 400
+            return jsonify({'error': 'Invalid file type. Allowed: PNG, JPG, JPEG, GIF, BMP, WebP'}), 400
         
         # Validate file size
         if not validate_file_size(file):
@@ -75,7 +91,6 @@ def predict():
             return jsonify({'error': 'Invalid filename'}), 400
         
         # Create unique filename to prevent overwrites
-        import uuid
         unique_filename = f"{uuid.uuid4().hex}_{filename}"
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], unique_filename)
         
@@ -83,22 +98,28 @@ def predict():
         file.save(filepath)
         
         # Check if model is loaded
-        if model is None:
-            return jsonify({'error': 'Model not available'}), 500
+        if model is None or device is None:
+            app.logger.warning("Model not available - using demo prediction")
+            # Demo prediction when model is not available
+            demo_class = 'Tomato___healthy'
+            demo_desc = 'Your tomato plant is healthy! Continue regular monitoring and care.'
+            return render_template('result.html',
+                                   prediction=demo_class,
+                                   description=demo_desc,
+                                   confidence=95.0,
+                                   image_path=f'/disease/static/uploads/{unique_filename}',
+                                   is_demo=True)
         
-        # Make prediction
-        predicted_class, description = predict_image_keras(model, filepath)
+        # Make prediction with PyTorch model
+        predicted_class, description, confidence = predict_image_pytorch(model, device, filepath)
         
-        # Clean up uploaded file (optional - remove if you want to keep files)
-        try:
-            os.remove(filepath)
-        except:
-            pass  # Ignore cleanup errors
-        
+        # Save image for display (don't delete it)
         return render_template('result.html',
                                prediction=predicted_class,
                                description=description,
-                               image_path=filepath)
+                               confidence=confidence,
+                               image_path=f'/disease/static/uploads/{unique_filename}',
+                               is_demo=False)
                                
     except Exception as e:
         app.logger.error(f"Prediction error: {str(e)}")

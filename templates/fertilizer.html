@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fertilizer Recommendation</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <style>
+    :root{--bg:#0f1720;--card:#0b1220;--muted:#9aa3ad;--accent:#2e8b57;--panel:#0b151a}
+    body{background:var(--bg);color:#e6eef3;font-family:Inter,Segoe UI,Arial,sans-serif;margin:0;padding:24px}
+    .container{max-width:920px;margin:0 auto}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);border-radius:12px;padding:28px}
+    h1{font-size:32px;margin:0 0 8px;display:flex;align-items:center;gap:12px}
+    .subtitle{color:var(--muted);margin-bottom:18px}
+    .section{background:rgba(255,255,255,0.02);padding:18px;border-radius:10px;margin-bottom:16px}
+    .section h3{margin:0 0 8px;font-size:16px}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    select,input[type=number]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .nutrient{display:flex;gap:8px;align-items:center}
+    .nutrient button{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:6px 8px;border-radius:6px;cursor:pointer}
+    .action{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .btn-primary{background:var(--accent);padding:10px 16px;border-radius:8px;color:#fff;border:none;cursor:pointer}
+    .result-banner{background:#164f2b;color:#dff6e8;padding:12px;border-radius:8px;margin-top:16px;display:flex;align-items:center;gap:12px}
+    .small{font-size:13px;color:var(--muted)}
+    ol{margin:8px 0;padding-left:18px}
+    .loader{width:18px;height:18px;border:3px solid rgba(255,255,255,0.06);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🌱 Fertilizer Recommendation System</h1>
+      <div class="subtitle">Fill in soil test values and environmental conditions to get fertilizer suggestions.</div>
+
+      <form id="fertilizerForm">
+        <div class="section">
+          <h3>📈 Environmental Conditions</h3>
+          <div class="row" style="margin-top:8px">
+            <div class="col">
+              <label class="small">Temperature (°C)</label>
+              <input type="number" name="temparature" step="0.1" value="25">
+            </div>
+            <div class="col">
+              <label class="small">Humidity (%)</label>
+              <input type="number" name="humidity" step="0.1" value="60">
+            </div>
+            <div class="col">
+              <label class="small">Moisture (%)</label>
+              <input type="number" name="moisture" step="0.1" value="50">
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>🌱 Soil and Crop Details</h3>
+          <div style="margin-top:8px">
+            <label class="small">Soil Type</label>
+            <select name="soil_type">
+              <option>Sandy</option>
+              <option>Loamy</option>
+              <option>Black</option>
+              <option>Red</option>
+              <option>Clayey</option>
+            </select>
+          </div>
+          <div style="margin-top:10px">
+            <label class="small">Crop Type</label>
+            <select name="crop_type">
+              <option>Wheat</option>
+              <option>Cotton</option>
+              <option>Maize</option>
+              <option>Paddy</option>
+              <option>Barley</option>
+              <option>Ground Nuts</option>
+              <option>Vegetables</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>🧪 Soil Nutrient Levels</h3>
+          <div class="row" style="margin-top:8px">
+            <div class="col nutrient">
+              <label style="flex:1"><div class="small">Nitrogen (N)</div><input type="number" name="nitrogen" value="60"></label>
+              <div style="display:flex;flex-direction:column;gap:6px"><button type="button" data-target="nitrogen" class="inc">+</button><button type="button" data-target="nitrogen" class="dec">-</button></div>
+            </div>
+            <div class="col nutrient">
+              <label style="flex:1"><div class="small">Potassium (K)</div><input type="number" name="potassium" value="50"></label>
+              <div style="display:flex;flex-direction:column;gap:6px"><button type="button" data-target="potassium" class="inc">+</button><button type="button" data-target="potassium" class="dec">-</button></div>
+            </div>
+            <div class="col nutrient">
+              <label style="flex:1"><div class="small">Phosphorous (P)</div><input type="number" name="phosphorous" value="40"></label>
+              <div style="display:flex;flex-direction:column;gap:6px"><button type="button" data-target="phosphorous" class="inc">+</button><button type="button" data-target="phosphorous" class="dec">-</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action">
+          <div class="small">Results powered by local model (when available)</div>
+          <div>
+            <button class="btn-primary" id="submitBtn" type="submit">🔍 Recommend Fertilizer</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="resultArea" style="display:none">
+        <div id="resultBanner" class="result-banner">
+          <div id="resultText"></div>
+        </div>
+        <div id="detail" style="margin-top:12px;background:rgba(255,255,255,0.01);padding:12px;border-radius:8px;display:none"></div>
+        <div id="explanation" style="margin-top:12px;background:rgba(255,255,255,0.02);padding:14px;border-radius:8px;display:none;color:var(--muted);white-space:pre-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small helper
+    function $(s, el) { return (el||document).querySelector(s) }
+    function $all(s, el) { return (el||document).querySelectorAll(s) }
+
+    // increment/decrement handlers
+    document.querySelectorAll('.inc').forEach(b => b.addEventListener('click', ()=>{
+      const name = b.dataset.target; const inp = document.querySelector(`input[name=${name}]`);
+      inp.value = Number(inp.value || 0) + 1;
+    }));
+    document.querySelectorAll('.dec').forEach(b => b.addEventListener('click', ()=>{
+      const name = b.dataset.target; const inp = document.querySelector(`input[name=${name}]`);
+      inp.value = Math.max(0, Number(inp.value || 0) - 1);
+    }));
+
+    document.getElementById('fertilizerForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const btn = $('#submitBtn');
+      const orig = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = '<span class="loader"></span> Computing';
+      $('#resultArea').style.display = 'none'; $('#detail').style.display='none';
+
+      const form = e.target;
+      const data = {
+        crop: form.crop_type.value,
+        soil_type: form.soil_type.value,
+        temparature: Number(form.temparature.value||25),
+        humidity: Number(form.humidity.value||60),
+        moisture: Number(form.moisture.value||50),
+        nitrogen: Number(form.nitrogen.value||0),
+        potassium: Number(form.potassium.value||0),
+        phosphorous: Number(form.phosphorous.value||0)
+      };
+
+      try{
+        const res = await fetch('/api/tools/fertilizer-recommendation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        const body = await res.json();
+        $('#resultArea').style.display = 'block';
+        if(res.ok){
+          if(body.method === 'model'){
+            const top = body.top || (body.top_n && body.top_n[0]);
+            if(top){
+              $('#resultText').innerHTML = `<strong>Recommended Fertilizer:</strong> ${top.label} — ${(top.prob*100).toFixed(1)}%`;
+            } else {
+              $('#resultText').innerHTML = `<strong>Recommended Fertilizer:</strong> ${body.recommendation || 'N/A'}`;
+            }
+            if(body.top_n && Array.isArray(body.top_n)){
+              let html = '<div class="small">Top suggestions:</div><ol>' + body.top_n.map(it=>`<li>${it.label} — ${(it.prob*100).toFixed(1)}%</li>`).join('') + '</ol>';
+              $('#detail').innerHTML = html; $('#detail').style.display = 'block';
+            }
+            if(body.explanation){
+              $('#explanation').innerText = body.explanation; $('#explanation').style.display = 'block';
+            }
+          } else if(body.method === 'heuristic'){
+            $('#resultText').innerHTML = `<strong>Recommended NPK:</strong> N:${body.recommendation.N} P:${body.recommendation.P} K:${body.recommendation.K}`;
+            $('#detail').innerHTML = (body.advice? '<div class="small">Advice:</div><ul>'+body.advice.map(a=>`<li>${a}</li>`).join('')+'</ul>':'');
+            $('#detail').style.display = 'block';
+            if(body.explanation){ $('#explanation').innerText = body.explanation; $('#explanation').style.display = 'block'; }
+          }
+        } else {
+          $('#resultText').innerText = body.error || 'Error computing recommendation';
+        }
+      }catch(err){
+        $('#resultArea').style.display = 'block'; $('#resultText').innerText = 'Network error';
+      }finally{
+        btn.disabled = false; btn.innerHTML = orig;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Language - Farm Sage</title>
+    <link href="theme.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        .lang-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(5, 46, 22, 0.95), rgba(20, 83, 45, 0.9)), url('images/hero-background.jpeg');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+        }
+
+        .lang-header {
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .lang-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lang-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .lang-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lang-card:hover,
+        .lang-card.selected {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .lang-native {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .lang-english {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .btn-continue {
+            margin-top: 3rem;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .btn-continue.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .btn-continue:hover {
+            background: var(--green-hover);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Hidden Google Translate Element */
+        #google_translate_element {
+            position: absolute;
+            top: -1000px;
+            left: -1000px;
+            visibility: hidden;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hidden Translate Widget to Initialize Cookie -->
+    <div id="google_translate_element"></div>
+
+    <div class="lang-container">
+        <div class="lang-header">
+            <h1>Select Your Language</h1>
+            <p>Choose the language you are most comfortable with</p>
+        </div>
+
+        <div class="lang-grid">
+            <div class="lang-card" onclick="selectLanguage('en', this)">
+                <span class="lang-native">English</span>
+                <span class="lang-english">English</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('hi', this)">
+                <span class="lang-native">हिंदी</span>
+                <span class="lang-english">Hindi</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('ta', this)">
+                <span class="lang-native">தமிழ்</span>
+                <span class="lang-english">Tamil</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('te', this)">
+                <span class="lang-native">తెలుగు</span>
+                <span class="lang-english">Telugu</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('kn', this)">
+                <span class="lang-native">ಕನ್ನಡ</span>
+                <span class="lang-english">Kannada</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('ml', this)">
+                <span class="lang-native">മലയാളം</span>
+                <span class="lang-english">Malayalam</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('mr', this)">
+                <span class="lang-native">मराठी</span>
+                <span class="lang-english">Marathi</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('bn', this)">
+                <span class="lang-native">বাংলা</span>
+                <span class="lang-english">Bengali</span>
+            </div>
+        </div>
+
+        <button id="continueBtn" class="btn-continue" onclick="proceedToDashboard()">
+            Continue <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+        </button>
+    </div>
+
+    <!-- Load Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,ta,te,kn,ml,mr,bn,gu,pa',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        let selectedLangCode = 'en';
+
+        function selectLanguage(code, element) {
+            // Visual Update
+            document.querySelectorAll('.lang-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+
+            // Show Button
+            document.getElementById('continueBtn').classList.add('visible');
+
+            selectedLangCode = code;
+        }
+
+        function proceedToDashboard() {
+            // Save Preference
+            localStorage.setItem('user_language', selectedLangCode);
+
+            // Set Google Translate Cookie manually to force language on next page load
+            // format: /en/target_lang
+            const cookieValue = `/en/${selectedLangCode}`;
+            document.cookie = `googtrans=${cookieValue}; path=/; domain=${window.location.hostname}`;
+            document.cookie = `googtrans=${cookieValue}; path=/; domain=.${window.location.hostname}`; // For localhost sometimes
+
+            // Redirect
+            window.location.href = 'main.html';
+        }
+
+        // Check if user came from auth, otherwise if already has lang, maybe redirect? 
+        // For now, always let them choose if they landed here.
+    </script>
+</body>
+
+</html>

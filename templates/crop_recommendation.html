@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Recommendation | Farm Sage</title>
+    <link rel="icon" type="image/png" href="/static/images/logo_new.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts & Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/style.css"> <!-- Base styles -->
+    <link rel="stylesheet" href="/static/css/crop_rec.css"> <!-- Dedicated styles -->
+
+    <style>
+        /* Override specific layout overrides from crop_rec.css if needed to match theme better */
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Header Controls -->
+        <div style="position: absolute; top: 20px; right: 20px; display:flex; gap:10px;">
+            <a href="/main.html" class="icon-btn" title="Back to Dashboard"
+                style="font-size:1.2rem; text-decoration:none;">🏠</a>
+            <button class="theme-toggle" aria-label="Toggle dark/light mode">
+                <i class="fas fa-sun sun-icon"></i>
+                <i class="fas fa-moon moon-icon"></i>
+            </button>
+        </div>
+
+        <h1>🌾 Crop Recommendation</h1>
+        <p style="margin-bottom: 30px; color: var(--text-secondary);">Enter soil and climate details to get the best
+            crop suggestion.</p>
+
+        <form id="cropForm">
+            <div class="form-grid">
+                <div class="input-group tooltip" data-tooltip="Nitrogen content (0-140)">
+                    <input type="number" name="N" placeholder="Nitrogen (N)" required min="0" max="140">
+                    <span class="input-icon">🧪</span>
+                </div>
+                <div class="input-group tooltip" data-tooltip="Phosphorus content (5-145)">
+                    <input type="number" name="P" placeholder="Phosphorus (P)" required min="5" max="145">
+                    <span class="input-icon">⚗️</span>
+                </div>
+                <div class="input-group tooltip" data-tooltip="Potassium content (5-205)">
+                    <input type="number" name="K" placeholder="Potassium (K)" required min="5" max="205">
+                    <span class="input-icon">🔬</span>
+                </div>
+                <div class="input-group tooltip" data-tooltip="Temperature (8-45°C)">
+                    <input type="number" name="temperature" placeholder="Temperature (°C)" step="0.1" required min="8"
+                        max="45">
+                    <span class="input-icon">🌡️</span>
+                </div>
+                <div class="input-group tooltip" data-tooltip="Humidity (14-100%)">
+                    <input type="number" name="humidity" placeholder="Humidity (%)" step="0.1" required min="14"
+                        max="100">
+                    <span class="input-icon">💧</span>
+                </div>
+                <div class="input-group tooltip" data-tooltip="Soil pH (3.5-10.0)">
+                    <input type="number" name="ph" placeholder="pH Level" step="0.01" required min="3.5" max="10">
+                    <span class="input-icon">📊</span>
+                </div>
+                <div class="input-group tooltip" data-tooltip="Rainfall (20-300mm)">
+                    <input type="number" name="rainfall" placeholder="Rainfall (mm)" step="0.1" required min="20"
+                        max="300">
+                    <span class="input-icon">🌧️</span>
+                </div>
+            </div>
+
+            <button type="submit" class="cta-button primary full-width" style="margin-top: 20px;">
+                <i class="fas fa-leaf"></i> Predict Best Crop
+            </button>
+        </form>
+
+        <div id="resultOverlay" style="text-align:center;">
+            <h3 style="color: var(--primary-green);">Recommended Crop:</h3>
+            <div id="resultValue"
+                style="font-size: 2.5rem; font-weight: 700; color: var(--harvest-gold); margin: 10px 0;"></div>
+            <p id="resultText" style="color: var(--text-secondary);"></p>
+            <button onclick="document.getElementById('resultOverlay').style.display='none'"
+                class="cta-button secondary small">Close</button>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🎯</span>
+                <span class="feature-text">High Accuracy</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-text">Instant AI</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🇮🇳</span>
+                <span class="feature-text">For Indian Soil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="/static/js/theme.js"></script>
+    <script>
+        document.getElementById("cropForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            btn.disabled = true;
+
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+
+            try {
+                const response = await fetch('/api/tools/crop-recommendation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.crop) {
+                    // Show Result in Overlay
+                    const overlay = document.getElementById('resultOverlay');
+                    document.getElementById('resultValue').textContent = result.crop;
+                    document.getElementById('resultText').textContent = `Based on your soil nutrients and climate, ${result.crop} is the optimal choice for cultivation.`;
+                    overlay.style.display = 'block';
+                    overlay.scrollIntoView({ behavior: 'smooth' });
+
+                    // Optional: SweetAlert for pop
+                    Swal.fire({
+                        title: 'Recommended Crop',
+                        text: result.crop,
+                        icon: 'success',
+                        confirmButtonText: 'Great!',
+                        confirmButtonColor: '#2e7d32'
+                    });
+
+                } else {
+                    throw new Error(result.error || 'Prediction failed');
+                }
+            } catch (error) {
+                Swal.fire({
+                    title: 'Error',
+                    text: error.message,
+                    icon: 'error'
+                });
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

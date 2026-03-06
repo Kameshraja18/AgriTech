@@ -1,0 +1,43 @@
+/* Google Translate Customization */
+.goog-te-gadget-simple {
+    background-color: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.goog-te-gadget-simple:hover {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--primary-green) !important;
+}
+
+.goog-te-menu-value {
+    color: var(--text-primary) !important;
+}
+
+.goog-te-menu-value span {
+    color: var(--text-primary) !important;
+    border-left: none !important;
+}
+
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+}
+
+body {
+    top: 0px !important;
+}
+
+/* Hide "Powered by Google" img */
+.goog-te-gadget-simple img {
+    display: none !important;
+}
+
+.goog-te-gadget-icon {
+    display: none !important;
+}

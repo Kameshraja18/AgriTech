@@ -1,0 +1,127 @@
+/* Landing Page High Visibility Enhancements */
+
+/* 1. Ensure Body Text is High Contrast */
+body {
+    color: #1a1a1a;
+}
+
+[data-theme="dark"] body {
+    color: #f0f0f0;
+}
+
+/* 2. Hero Section - Make Text Pop against Image */
+.hero h1,
+.hero p,
+.hero-content h1,
+.hero-content p {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    /* Stronger shadow */
+    color: #ffffff !important;
+    /* Force white text on hero */
+}
+
+/* Add a darker overlay to the hero image if text is hard to read */
+.hero::before {
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.4),
+            /* Darker top */
+            rgba(0, 0, 0, 0.2)) !important;
+}
+
+/* 3. Feature Cards - Better Backgrounds */
+.feature-card,
+.service-card,
+.grid-item {
+    background: rgba(255, 255, 255, 0.95) !important;
+    /* Almost solid white */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card h3,
+.feature-card p,
+.service-card h3,
+.service-card p {
+    color: #2d3436 !important;
+    /* Dark grey for readability */
+    text-shadow: none;
+    /* remove shadow on solid cards */
+}
+
+/* Dark Mode Cards */
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .service-card,
+[data-theme="dark"] .grid-item {
+    background: rgba(30, 30, 30, 0.95) !important;
+    /* Almost solid dark */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .feature-card h3,
+[data-theme="dark"] .feature-card p {
+    color: #e0e0e0 !important;
+}
+
+/* 4. Section Headings */
+.section-title h2 {
+    color: #1b4332 !important;
+    /* Deep Green */
+    font-weight: 700;
+}
+
+[data-theme="dark"] .section-title h2 {
+    color: #81c784 !important;
+    /* Light Green */
+}
+
+.section-title p {
+    color: #4a4a4a !important;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .section-title p {
+    color: #b0bec5 !important;
+}
+
+/* 5. Navbar Visibility */
+.navbar {
+    background: rgba(255, 255, 255, 0.98) !important;
+    /* Solid nav */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    color: #333 !important;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .navbar {
+    background: #121212 !important;
+}
+
+[data-theme="dark"] .nav-link {
+    color: #fff !important;
+}
+
+/* 6. Footer Visibility */
+.site-footer p,
+.site-footer a {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 7. Input/Form Labels */
+label {
+    color: #333 !important;
+    font-weight: 600;
+}
+
+[data-theme="dark"] label {
+    color: #ddd !important;
+}
+
+/* 8. Fix for transparent buttons */
+.btn-outline {
+    background: rgba(255, 255, 255, 0.9);
+    color: #1b4332;
+    font-weight: 600;
+}

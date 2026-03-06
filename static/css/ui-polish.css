@@ -1,0 +1,166 @@
+/* UI Polish & UX Enhancements */
+
+:root {
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* 1. Unify Card Design */
+.card,
+.grid-item,
+.feature-card,
+.service-card,
+.loan-card {
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-soft) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    /* Subtle border */
+    transition: var(--transition-smooth) !important;
+}
+
+.card:hover,
+.grid-item:hover,
+.feature-card:hover,
+.service-card:hover,
+.loan-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: var(--shadow-hover) !important;
+}
+
+/* 2. Soften Buttons */
+button,
+.btn,
+.cta-button,
+.user-menu-btn {
+    border-radius: 50px !important;
+    /* Pill shape is friendlier */
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    transition: var(--transition-smooth) !important;
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.96) !important;
+    /* Tactile click feel */
+}
+
+/* 3. Hero Section Typography Polish */
+.hero h1,
+.hero-content h1 {
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+/* 4. Dashboard Spacing */
+.container {
+    max-width: 1280px !important;
+    padding: 0 30px !important;
+}
+
+.welcome-banner {
+    border-radius: var(--radius-lg) !important;
+    padding: 2.5rem !important;
+    background: linear-gradient(120deg, #ffffff 0%, #f0fff4 100%) !important;
+    border: 1px solid rgba(45, 106, 79, 0.1) !important;
+}
+
+[data-theme="dark"] .welcome-banner {
+    background: linear-gradient(120deg, #1e1e1e 0%, #252525 100%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 5. Input Fields Polish */
+input,
+select,
+textarea {
+    border-radius: var(--radius-sm) !important;
+    padding: 12px 16px !important;
+    border: 2px solid transparent !important;
+    background: #f8f9fa !important;
+    transition: var(--transition-smooth) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background: #fff !important;
+    border-color: var(--primary-green, #4caf50) !important;
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1) !important;
+    outline: none;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: #2c2c2c !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus {
+    background: #333 !important;
+    border-color: #81c784 !important;
+}
+
+/* 6. Refine Footer Typography */
+.site-footer p {
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* Newsletter form: readable submit button label */
+.newsletter-form .input-group button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.newsletter-form .input-group button .btn-label {
+    font-weight: 700;
+}
+
+@media (max-width: 420px) {
+    .newsletter-form .input-group button .btn-label {
+        display: none;
+    }
+}
+
+/* 7. Loan Card Images Aspect Ratio Fix (Reinforcement) */
+.loan-card img {
+    height: 200px !important;
+    object-fit: cover !important;
+    width: 100%;
+    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+}
+
+/* 8. Scrollbar Polish */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #444;
+}

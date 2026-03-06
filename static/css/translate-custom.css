@@ -1,0 +1,38 @@
+/* Google Translate Customization */
+
+.goog-te-gadget-simple {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.9rem !important;
+}
+
+.goog-te-gadget-simple img {
+    display: none !important;
+    /* Hide Google's mini icon to use our custom one */
+}
+
+.goog-te-gadget-simple span {
+    color: #333 !important;
+    font-weight: 500 !important;
+}
+
+[data-theme="dark"] .goog-te-gadget-simple span {
+    color: #fff !important;
+}
+
+.translate-wrapper:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .translate-wrapper {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+[data-theme="dark"] .translate-wrapper i {
+    color: #81c784 !important;
+    /* Lighter green for dark mode */
+}

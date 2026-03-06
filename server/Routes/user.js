@@ -18,4 +18,7 @@ router.get("/profile", authMiddleware.verifyToken, authController.profile);
 // Refresh Access Token
 router.post("/refresh", authController.refreshToken);
 
+// Google Sign-In (ID token)
+router.post("/google-login", authController.googleLogin);
+
 module.exports = router;

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="description"
+    content="Farm Sage - AI-powered agricultural platform for crop recommendations, disease detection, yield prediction, and smart farming. Empowering smallholders to modern agripreneurs across India with climate-smart decisions." />
+  <meta name="keywords" content="agriculture, farming, AI farming, crop recommendation, disease detection, yield prediction, smart farming, India agriculture, sustainable farming">
+  <meta name="author" content="Farm Sage">
+  <meta property="og:title" content="Farm Sage - Soil-first farming for modern growers">
+  <meta property="og:description" content="AI-powered tools for crop planning, disease detection, and yield prediction. Keep your fields resilient with climate-smart decisions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://farmsage.in">
+  <meta property="og:image" content="/static/images/logo_new.png">
+  <title data-i18n="app.title">Farm Sage - AI-Powered Smart Farming Platform | Crop Planning & Disease Detection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Libertinus+Serif:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link href="/static/css/theme.css" rel="stylesheet" />
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <link href="/static/css/landing.css" rel="stylesheet" />
+  <link href="/static/css/nav-enhanced.css" rel="stylesheet" />
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+  <link href="/static/css/navbar-compact.css" rel="stylesheet" />
+  <link href="/static/css/landing-visibility.css" rel="stylesheet" />
+  <link href="/static/css/translate-custom.css" rel="stylesheet" />
+  <link href="/static/css/dark-mode-fix.css" rel="stylesheet" />
+  <link href="/static/css/dashboard-enhanced.css" rel="stylesheet" />
+  <link href="/static/css/ui-polish.css" rel="stylesheet" />
+  <link href="/static/css/landing-improvements.css" rel="stylesheet" />
+  <link href="/static/css/visibility-fixes.css" rel="stylesheet" />
+  <script src="/static/js/theme.js" defer></script>
+  <script src="/static/js/i18n.js" defer></script>
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Farm Sage",
+    "description": "AI-powered agricultural platform for crop recommendations, disease detection, yield prediction, and smart farming",
+    "url": "https://farmsage.in",
+    "logo": "https://farmsage.in/static/images/logo_new.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-98765-43210",
+      "contactType": "customer service",
+      "email": "support@farmsage.in",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
+    },
+    "sameAs": [
+      "https://facebook.com/farmsage",
+      "https://twitter.com/farmsage",
+      "https://instagram.com/farmsage",
+      "https://linkedin.com/company/farmsage"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Farm Sage Platform",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1250"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Smallholder Plan",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "name": "Middle-income Farmer Plan",
+        "price": "499",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "name": "Modern Agripreneur Plan",
+        "price": "1499",
+        "priceCurrency": "INR"
+      }
+    ]
+  }
+  </script>
+
+</head>
+
+<body class="site-container">
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="brand">
+        <a href="/" class="brand-link" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+          <img src="/static/images/logo_new.png" alt="Farm Sage" class="site-logo"
+            style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+          <span
+            style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary-green, #1b4332);">Farm
+            Sage</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <div class="nav-buttons" id="navMenu">
+        <div class="auth-section">
+          <!-- Login Button (Default) -->
+          <a href="/auth.html" id="loginBtn" class="btn btn-primary auth-cta"
+            style="padding: 0.5rem 1.2rem; font-size: 0.9rem; border-radius: 8px;">Login / Sign Up</a>
+
+          <!-- User Menu (Hidden by default) -->
+          <div id="userMenuContainer" class="user-menu-container" style="display: none; position: relative;">
+            <button class="user-menu-btn" onclick="toggleIndexUserMenu()" aria-label="User Menu"
+              style="background: var(--surface-card, #fff);">
+              <div class="avatar-circle" style="width: 32px; height: 32px; font-size: 1rem;">
+                <i class="fas fa-user"></i>
+              </div>
+              <span class="user-name-display" id="indexUserName"
+                style="font-size: 0.9rem; margin: 0 5px;">Account</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+            </button>
+            <div class="user-dropdown" id="indexUserDropdown" style="top: 140%; right: 0; width: 240px;">
+              <div class="dropdown-header">
+                <p class="dropdown-user-name" id="indexDropdownName">User</p>
+                <p class="dropdown-user-email" id="indexDropdownEmail">user@example.com</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="/main.html" class="dropdown-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-user-circle"></i> Profile</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item logout-item" onclick="logoutIndexUser()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </a>
+            </div>
+          </div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle dark/light mode" title="Switch theme"
+          style="padding: 0.4rem 0.6rem; min-width: 60px;">
+          <span class="theme-label light-label">Light</span>
+          <i class="fas fa-sun sun-icon"></i>
+          <i class="fas fa-moon moon-icon"></i>
+          <span class="theme-label dark-label">Dark</span>
+        </button>
+        <!-- Translate Widget -->
+        <div class="translate-wrapper" style="display: flex; align-items: center; gap: 5px; margin-left: 10px;">
+          <i class="fas fa-language" style="font-size: 1.4rem; color: var(--primary-green);"></i>
+          <div id="google_translate_element"></div>
+        </div>
+        <script src="/static/js/translate.js"></script>
+
+
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero hero-v2">
+    <div class="hero-overlay"></div>
+    <div class="hero-content animate-float">
+      <div class="hero-badge bounce">🛡️ Protect the land. Grow the future.</div>
+      <h2 class="serif fade-in-up" data-i18n="hero.title">Soil-first farming for <br><span class="highlight">modern
+          growers</span></h2>
+      <p class="fade-in-up delay-100" data-i18n="hero.subtitle">
+        Keep your fields resilient with AI guidance on soil health, water use, and climate-smart decisions that boost
+        yield.
+      </p>
+      <div class="hero-ctas fade-in-up delay-200">
+        <a href="/auth.html" class="cta-button primary animate-pulse cta-primary-enhanced" data-i18n="cta.openDashboard" aria-label="Launch Dashboard to access farming tools">
+          <span class="cta-icon">🚀</span>
+          <span class="cta-text">Launch Dashboard</span>
+        </a>
+        <a href="#tools-preview" class="cta-button secondary smooth-scroll" data-i18n="cta.getStarted" aria-label="Scroll down to explore our farming tools">
+          <span class="cta-text">Explore Tools</span>
+          <span class="cta-arrow">↓</span>
+        </a>
+      </div>
+      <div class="hero-stats fade-in-up delay-300">
+        <div class="stat-item">
+          <span class="stat-icon" aria-hidden="true">🌍</span>
+          <span class="stat-number">8</span>
+          <span class="stat-label">Climate zones covered</span>
+        </div>
+        <div class="stat-item stat-negative">
+          <span class="stat-icon" aria-hidden="true">💧</span>
+          <span class="stat-number" aria-label="18 percent reduction">-18%</span>
+          <span class="stat-label">Water waste per acre <span class="trend-indicator" aria-label="Positive reduction">↓</span></span>
+        </div>
+        <div class="stat-item stat-positive">
+          <span class="stat-icon" aria-hidden="true">📊</span>
+          <span class="stat-number">120K</span>
+          <span class="stat-label">Disease-free captures <span class="trend-indicator" aria-label="Positive growth">↑</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-band">
+    <div class="band-content">
+      <div class="band-text">
+        <p class="band-kicker">Climate-ready workflows</p>
+        <h3 class="serif">A digital shield for your farm</h3>
+        <p>Soil-first insights, smarter irrigation, and crop rotations that keep every acre productive.</p>
+        <div class="band-tags">
+          <span>Regenerative steps</span>
+          <span>Local weather guardrails</span>
+          <span>Market-ready harvests</span>
+        </div>
+      </div>
+      <div class="band-stats">
+        <div class="band-stat">
+          <span class="band-value">72 hr</span>
+          <span class="band-label">Pest alert lead time</span>
+        </div>
+        <div class="band-stat">
+          <span class="band-value">2.3x</span>
+          <span class="band-label">ROI on precision inputs</span>
+        </div>
+        <div class="band-stat">
+          <span class="band-value">15%</span>
+          <span class="band-label">Better soil organic matter</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools-preview" class="tools-preview-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="serif">Intelligent Tools for <span class="highlight">Modern Agriculture</span></h2>
+        <p>A comprehensive ecosystem designed to solve real-world farming challenges.</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card glass scroll-trigger">
+          <div class="tool-icon">🌱</div>
+          <h3>Crop Recommendation</h3>
+          <p>Find the perfect crop for your land based on soil nutrients and weather.</p>
+        </div>
+        <div class="tool-card glass scroll-trigger">
+          <div class="tool-icon">🔬</div>
+          <h3>Disease Detection</h3>
+          <p>Upload a photo of your plant and identify diseases instantly with AI.</p>
+        </div>
+        <div class="tool-card glass scroll-trigger">
+          <div class="tool-icon">📊</div>
+          <h3>Yield Prediction</h3>
+          <p>Estimate your harvest production using historical data and ML models.</p>
+        </div>
+        <div class="tool-card glass scroll-trigger">
+          <div class="tool-icon">📅</div>
+          <h3>Seasonal Planning</h3>
+          <p>Strategic crop calendars and schedules for maximum harvest efficiency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stewardship">
+    <div class="section-header text-center">
+      <h2 class="serif">Protect the farm, grow the income</h2>
+      <p>Actionable playbooks that pair sustainability with profit for every season.</p>
+    </div>
+    <div class="steward-grid">
+      <article class="steward-card scroll-trigger">
+        <div class="steward-icon">🛡️</div>
+        <h3>Field protection plan</h3>
+        <p>Weekly guardrails on soil moisture, disease risk, and nutrient balance.</p>
+        <ul>
+          <li>Soil health pulse with remedy steps</li>
+          <li>Water budget that adapts to rain</li>
+          <li>AI images to spot stress early</li>
+        </ul>
+      </article>
+      <article class="steward-card scroll-trigger">
+        <div class="steward-icon">📈</div>
+        <h3>Market-ready planning</h3>
+        <p>Crop mix and rotation suggestions that de-risk price swings.</p>
+        <ul>
+          <li>Rotation templates by soil type</li>
+          <li>Demand signals for nearby mandis</li>
+          <li>Cost curves to protect margins</li>
+        </ul>
+      </article>
+      <article class="steward-card scroll-trigger">
+        <div class="steward-icon">🌦️</div>
+        <h3>Climate guardrails</h3>
+        <p>Local weather intelligence blended with crop science to avoid shocks.</p>
+        <ul>
+          <li>Micro-weather alerts per village</li>
+          <li>Seed and spray windows that stick</li>
+          <li>Offline tips when connectivity drops</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="serif">Simple, Transparent <span class="highlight">Pricing</span></h2>
+        <p>Choose the plan that fits your farm size and needs</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card scroll-trigger" data-tier="smallholder">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-icon">🧺</div>
+          <h3 class="pricing-title">Smallholder</h3>
+          <p class="pricing-description">Perfect for small-scale farmers starting their digital journey</p>
+          <div class="pricing-price">
+            <span class="currency">₹</span>
+            <span class="amount">0</span>
+            <span class="period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check-circle"></i> Basic crop recommendations</li>
+            <li><i class="fas fa-check-circle"></i> Local weather alerts</li>
+            <li><i class="fas fa-check-circle"></i> Community forum access</li>
+            <li><i class="fas fa-check-circle"></i> Mobile-friendly interface</li>
+            <li><i class="fas fa-check-circle"></i> Regional language support</li>
+            <li class="feature-limited"><i class="fas fa-times-circle"></i> 5 disease scans/month</li>
+          </ul>
+          <a href="/auth.html?plan=smallholder" class="pricing-btn">Start Free</a>
+        </div>
+
+        <div class="pricing-card pricing-featured scroll-trigger" data-tier="middle">
+          <div class="pricing-badge featured">Recommended</div>
+          <div class="pricing-icon">🌾</div>
+          <h3 class="pricing-title">Middle-income Farmer</h3>
+          <p class="pricing-description">Advanced tools for growing farms and better yields</p>
+          <div class="pricing-price">
+            <span class="currency">₹</span>
+            <span class="amount">499</span>
+            <span class="period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check-circle"></i> Everything in Smallholder</li>
+            <li><i class="fas fa-check-circle"></i> Yield prediction & forecasting</li>
+            <li><i class="fas fa-check-circle"></i> Smart crop rotation planner</li>
+            <li><i class="fas fa-check-circle"></i> Market price tracking</li>
+            <li><i class="fas fa-check-circle"></i> Unlimited disease detection</li>
+            <li><i class="fas fa-check-circle"></i> Fertilizer recommendations</li>
+            <li><i class="fas fa-check-circle"></i> Email & SMS alerts</li>
+          </ul>
+          <a href="/auth.html?plan=middle" class="pricing-btn">Plan My Season</a>
+        </div>
+
+        <div class="pricing-card scroll-trigger" data-tier="modern">
+          <div class="pricing-badge">Pro</div>
+          <div class="pricing-icon">🚜</div>
+          <h3 class="pricing-title">Modern Agripreneur</h3>
+          <p class="pricing-description">Complete AI-powered farm management suite</p>
+          <div class="pricing-price">
+            <span class="currency">₹</span>
+            <span class="amount">1,499</span>
+            <span class="period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check-circle"></i> Everything in Middle-income</li>
+            <li><i class="fas fa-check-circle"></i> AI crop planning & budgeting</li>
+            <li><i class="fas fa-check-circle"></i> Advanced analytics dashboard</li>
+            <li><i class="fas fa-check-circle"></i> Team accounts (up to 5 users)</li>
+            <li><i class="fas fa-check-circle"></i> Custom reports & exports</li>
+            <li><i class="fas fa-check-circle"></i> Priority support (24/7)</li>
+            <li><i class="fas fa-check-circle"></i> API access for integration</li>
+          </ul>
+          <a href="/auth.html?plan=modern" class="pricing-btn">Use AI Tools</a>
+        </div>
+      </div>
+      <div class="pricing-note">
+        <p><i class="fas fa-info-circle"></i> All plans include a 14-day free trial. No credit card required. Cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="segments" class="segments">
+    <div class="features-container">
+      <h2 class="features-title serif">Built for every kind of farmer</h2>
+      <div class="segments-grid">
+        <div class="segment-card scroll-trigger">
+          <div class="segment-icon">🧺</div>
+          <h3 class="segment-title serif">Smallholder</h3>
+          <ul class="segment-points">
+            <li>Simple crop advice in your language</li>
+            <li>Low‑cost fertilizer and water tips</li>
+            <li>Local weather and pest alerts</li>
+          </ul>
+          <a href="#pricing" class="segment-cta smooth-scroll" aria-label="View pricing for Smallholder plan">Start free</a>
+        </div>
+        <div class="segment-card scroll-trigger">
+          <div class="segment-icon">🌾</div>
+          <h3 class="segment-title serif">Middle‑income farmer</h3>
+          <ul class="segment-points">
+            <li>Yield forecasting by district</li>
+            <li>Smart crop rotation planner</li>
+            <li>Market link for better prices</li>
+          </ul>
+          <a href="#pricing" class="segment-cta smooth-scroll" aria-label="View pricing for Middle-income farmer plan">Plan my season</a>
+        </div>
+        <div class="segment-card scroll-trigger">
+          <div class="segment-icon">🚜</div>
+          <h3 class="segment-title serif">Modern agripreneur</h3>
+          <ul class="segment-points">
+            <li>AI crop plans and budgeting</li>
+            <li>Disease detection from photos</li>
+            <li>Team accounts and reports</li>
+          </ul>
+          <a href="#pricing" class="segment-cta smooth-scroll" aria-label="View pricing for Modern agripreneur plan">Use AI tools</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="carousel" aria-label="Featured agricultural images">
+    <h2 class="carousel-title serif">Agriculture in Action</h2>
+    <div class="slider">
+      <div class="slide-track">
+        <!-- Original 6 images -->
+        <img src="/static/images/AgriActImg1.jpeg" alt="Farmers working in a lush green field" />
+        <img src="/static/images/AgriActImg2.jpeg" alt="Harvested crops ready for market" />
+        <img src="/static/images/AgriActImg3.jpeg" alt="Modern agricultural equipment in use" />
+        <img src="/static/images/AgriActImg1.jpeg" alt="Farmers working in a lush green field" />
+        <img src="/static/images/AgriActImg2.jpeg" alt="Harvested crops ready for market" />
+        <img src="/static/images/AgriActImg3.jpeg" alt="Modern agricultural equipment in use" />
+        <!-- Duplicate the same 6 images again -->
+        <img src="/static/images/AgriActImg1.jpeg" alt="Farmers working in a lush green field" />
+        <img src="/static/images/AgriActImg2.jpeg" alt="Harvested crops ready for market" />
+        <img src="/static/images/AgriActImg3.jpeg" alt="Modern agricultural equipment in use" />
+        <img src="/static/images/AgriActImg1.jpeg" alt="Farmers working in a lush green field" />
+        <img src="/static/images/AgriActImg2.jpeg" alt="Harvested crops ready for market" />
+        <img src="/static/images/AgriActImg3.jpeg" alt="Modern agricultural equipment in use" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-content scroll-trigger">
+      <h3 class="serif">Ready to Transform Agriculture?</h3>
+      <p>Join thousands of farmers, buyers, and suppliers who are already benefiting from our platform.</p>
+      <a href="/auth.html" class="cta-button" data-i18n="cta.getStarted">Get Started Today</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-box">
+          <img src="/static/images/logo_new.png" alt="Farm Sage" class="footer-logo"
+            style="width: 60px; height: auto; margin-right: 10px;">
+          <h3 class="serif">Farm Sage</h3>
+        </div>
+        <p>Empowering farmers with AI-driven insights for a sustainable and profitable future.</p>
+        <div class="social-media">
+          <a href="https://facebook.com/farmsage" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/farmsage" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com/farmsage" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/farmsage" target="_blank" rel="noopener noreferrer" aria-label="Connect with us on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4 class="serif">Quick Links</h4>
+        <ul>
+          <li><i class="fas fa-chevron-right"></i> <a href="index.html">Home</a></li>
+          <li><i class="fas fa-chevron-right"></i> <a href="main.html">Dashboard</a></li>
+          <li><i class="fas fa-chevron-right"></i> <a href="feed-back.html">Feedback</a></li>
+          <li><i class="fas fa-chevron-right"></i> <a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4 class="serif">Our Tools</h4>
+        <ul>
+          <li><i class="fas fa-hammer"></i> <a href="/crop-recommendation">Crop Advisor</a></li>
+          <li><i class="fas fa-chart-line"></i> <a href="/yield-prediction">Yield Predict</a></li>
+          <li><i class="fas fa-bug"></i> <a href="/disease.html">Disease Doctor</a></li>
+          <li><i class="fas fa-cloud-sun"></i> <a href="/weather.html">Weather</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4 class="serif">Stay Updated</h4>
+        <p>Get the latest farming tips and market prices directly to your inbox.</p>
+        <form class="newsletter-form"
+          onsubmit="event.preventDefault(); Swal.fire('Subscribed!', 'Thank you for joining our community.', 'success');">
+          <div class="input-group">
+            <label for="newsletter-email" class="visually-hidden">Email address</label>
+            <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" required aria-label="Email address for newsletter">
+            <button type="submit" aria-label="Subscribe to newsletter">
+              <i class="fas fa-paper-plane"></i>
+              <span class="btn-text">Subscribe</span>
+            </button>
+          </div>
+        </form>
+        <div class="contact-info" style="margin-top: 15px;">
+          <p><i class="fas fa-envelope"></i> support@farmsage.in</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+        </div>
+      </div>
+    </div>/privacy-policy.html" aria-label="Read our privacy policy">Privacy Policy</a>
+        <a href="/terms-of-service.html" aria-label="Read our terms of serviceoter-bottom">
+      <p>&copy; 2025 Farm Sage. Made with <i class="fas fa-heart" style="color: #e25555;"></i> in India 🇮🇳</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-to-top" id="scrollToTop" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Mobile menu toggle
+    (function() {
+      const mobileToggle = document.querySelector('.mobile-menu-toggle');
+      const navMenu = document.getElementById('navMenu');
+      
+      if (mobileToggle && navMenu) {
+        mobileToggle.addEventListener('click', function() {
+          const isOpen = this.classList.contains('active');
+          
+          if (isOpen) {
+            this.classList.remove('active');
+            navMenu.classList.remove('active');
+            this.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          } else {
+            this.classList.add('active');
+            navMenu.classList.add('active');
+            this.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+          }
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!mobileToggle.contains(e.target) && !navMenu.contains(e.target)) {
+            mobileToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && mobileToggle.classList.contains('active')) {
+            mobileToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+    })();
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a.smooth-scroll, a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#') && href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const offsetTop = target.offsetTop - 80; // Account for fixed navbar
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+
+    // Accessible Menu Toggle for navbar
+    (function () {
+      const toggle = document.querySelector('.menu-toggle');
+      const panel = document.getElementById('mainMenu');
+      if (!toggle || !panel) return;
+
+      function closeMenu() {
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      function openMenu() {
+        panel.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = panel.classList.contains('open');
+        isOpen ? closeMenu() : openMenu();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
+
+    // Enhanced scroll to top functionality
+    const scrollToTopBtn = document.getElementById("scrollToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add("visible");
+        scrollToTopBtn.setAttribute('aria-hidden', 'false');
+      } else {
+        scrollToTopBtn.classList.remove("visible");
+        scrollToTopBtn.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    scrollToTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    });
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("fade-in-up");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll(".scroll-trigger").forEach((el) => {
+      observer.observe(el);
+    });
+
+
+    window.addEventListener("load", () => {
+      document.body.style.opacity = "1";
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check auth state
+      const token = localStorage.getItem('access_token');
+      const name = localStorage.getItem('user_name');
+      const email = localStorage.getItem('user_email');
+
+      const loginBtn = document.getElementById('loginBtn');
+      const userMenu = document.getElementById('userMenuContainer');
+
+      if (token && name) {
+        // User is logged in
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (userMenu) {
+          userMenu.style.display = 'block';
+          document.getElementById('indexUserName').textContent = name.split(' ')[0];
+          document.getElementById('indexDropdownName').textContent = name;
+          document.getElementById('indexDropdownEmail').textContent = email || 'Farmer';
+        }
+      }
+    });
+
+    function toggleIndexUserMenu() {
+      const dropdown = document.getElementById('indexUserDropdown');
+      if (dropdown) dropdown.classList.toggle('active');
+    }
+
+    function logoutIndexUser() {
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('user_name');
+      localStorage.removeItem('user_email');
+
+      Swal.fire({
+        title: 'Logged Out',
+        text: 'See you soon!',
+        icon: 'success',
+        timer: 1500,
+        showConfirmButton: false
+      }).then(() => {
+        window.location.reload();
+      });
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (event) {
+      const userMenu = document.getElementById('userMenuContainer');
+      const dropdown = document.getElementById('indexUserDropdown');
+      if (userMenu && !userMenu.contains(event.target)) {
+        if (dropdown) dropdown.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+
+</html>

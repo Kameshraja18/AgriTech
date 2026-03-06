@@ -1,0 +1,492 @@
+/* Dashboard Enhanced Styles - Simplified Footer Links & Compact Navbar */
+
+/* --- Compact Navbar --- */
+header,
+.header-nav-wrapper,
+.navbar {
+    padding: 0.5rem 1rem !important;
+    /* Reduced padding */
+    height: auto !important;
+    /* Allow expansion if needed */
+    min-height: 70px;
+    overflow: visible !important;
+    /* CRITICAL: Allow dropdown to overflow */
+    position: relative !important;
+    /* Make navbar scroll with page */
+    top: auto !important;
+}
+
+/* Fix sticky header issue for content headers (Loan Guide) */
+.container>header {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 0 1rem 0 !important;
+    margin-bottom: 2rem !important;
+    width: 100% !important;
+    text-align: center;
+    border-bottom: none !important;
+}
+
+.container>header h1 {
+    color: var(--leaf-green, #2d6a4f);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.container>header p {
+    color: #555;
+    font-size: 1.1rem;
+}
+
+[data-theme="dark"] .container>header h1 {
+    color: #40916c;
+}
+
+[data-theme="dark"] .container>header p {
+    color: #ccc;
+}
+
+
+/* Fix brand logo alignment in compact header */
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand h2 {
+    font-size: 1.5rem !important;
+    /* Slightly smaller title */
+}
+
+/* --- User Menu Dropdown --- */
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 4px 12px 4px 4px;
+    /* More compact button */
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.user-menu-btn:hover {
+    background: #fdfaf6;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.avatar-circle {
+    width: 32px;
+    /* Smaller avatar */
+    height: 32px;
+    background: linear-gradient(135deg, #4caf50, #2d6a4f);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.user-name-display {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.user-menu-btn i.fa-chevron-down {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* Dropdown Menu - High Z-Index */
+.user-dropdown {
+    position: absolute;
+    top: 130%;
+    /* Push it down a bit more */
+    right: 0;
+    width: 250px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+    /* Stronger shadow */
+    border: 1px solid #f0f0f0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 99999 !important;
+    /* Ensure it stays on top */
+}
+
+.user-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-header {
+    padding: 15px 20px;
+    background: #fdfaf6;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-user-name {
+    font-weight: 700;
+    color: #2d6a4f;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.dropdown-user-email {
+    color: #666;
+    font-size: 0.8rem;
+    margin: 3px 0 0 0;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #eee;
+    margin: 5px 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    color: #444;
+    text-decoration: none;
+    transition: background 0.2s;
+    font-size: 0.95rem;
+}
+
+.dropdown-item:hover {
+    background: #f5f5f5;
+    color: #2d6a4f;
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+    color: #888;
+}
+
+.dropdown-item:hover i {
+    color: #2d6a4f;
+}
+
+.logout-item {
+    color: #e53935;
+}
+
+.logout-item:hover {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.logout-item i {
+    color: #e53935;
+}
+
+.logout-item:hover i {
+    color: #c62828;
+}
+
+
+/* --- Enhanced Footer (Simplified Links) --- */
+.site-footer {
+    background: linear-gradient(to right, #1b4332, #2d6a4f);
+    color: white;
+    padding: 50px 0 0 0;
+    margin-top: 4rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1fr 1.2fr;
+    gap: 40px;
+}
+
+/* Brand Section */
+.brand-box {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.brand-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin: 0;
+    color: #a7d129;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.social-media {
+    display: flex;
+    gap: 12px;
+}
+
+.social-media a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.social-media a:hover {
+    background: #a7d129;
+    transform: translateY(-3px);
+    color: #1b4332;
+}
+
+/* Links Sections - SIMPLIFIED TEXT ONLY */
+.footer-links h4,
+.footer-newsletter h4 {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-links h4::after,
+.footer-newsletter h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    height: 3px;
+    background: #a7d129;
+    border-radius: 2px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: rgba(255, 255, 255, 0.85);
+    /* Brighter text */
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+/* Icons are kept but subtle */
+.footer-links ul li i {
+    font-size: 0.75rem;
+    color: #a7d129;
+    margin-right: 10px;
+    opacity: 0.8;
+    transition: all 0.2s ease;
+}
+
+.footer-links ul li a:hover {
+    color: #a7d129;
+    text-shadow: 0 0 10px rgba(167, 209, 41, 0.3);
+}
+
+.footer-links ul li:hover i {
+    color: white;
+    transform: translateX(4px);
+}
+
+/* Newsletter Section */
+.footer-newsletter p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.newsletter-form .input-group {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    color: white;
+    flex-grow: 1;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.newsletter-form button {
+    background: #a7d129;
+    color: #1b4332;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.newsletter-form button:hover {
+    transform: scale(1.1);
+}
+
+.contact-info p {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.contact-info i {
+    color: #a7d129;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px 0;
+    text-align: center;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.footer-bottom-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.85rem;
+}
+
+.footer-bottom-links a:hover {
+    color: white;
+}
+
+/* Responsive Footer */
+@media (max-width: 900px) {
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-links h4::after,
+    .footer-newsletter h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .newsletter-form .input-group {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .contact-info p {
+        justify-content: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* Dark Mode Overrides for Menu */
+[data-theme="dark"] .user-menu-btn {
+    background: #2c2c2c;
+    border-color: #444;
+    color: white;
+}
+
+[data-theme="dark"] header {
+    border-bottom: 1px solid #333;
+}
+
+[data-theme="dark"] .user-name-display {
+    color: #e0e0e0;
+}
+
+[data-theme="dark"] .user-dropdown {
+    background: #1e1e1e;
+    border-color: #333;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="dark"] .dropdown-header {
+    background: #252525;
+    border-bottom-color: #333;
+}
+
+[data-theme="dark"] .dropdown-user-name {
+    color: #a7d129;
+}
+
+[data-theme="dark"] .dropdown-divider {
+    background: #333;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #ccc;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background: #2c2c2c;
+    color: #a7d129;
+}

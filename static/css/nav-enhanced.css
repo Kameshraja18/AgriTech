@@ -1,0 +1,93 @@
+/* Enhanced Navigation Bar for Landing Page */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(253, 250, 246, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--primary-green);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* Desktop Navigation Links */
+.nav-links.desktop-nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.nav-links.desktop-nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-links.desktop-nav a:hover {
+    background: var(--light-green);
+    color: var(--primary-green);
+    transform: translateY(-2px);
+}
+
+/* Auth CTA Button */
+.auth-cta {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    color: white !important;
+    padding: 0.65rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+}
+
+.auth-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 106, 79, 0.4);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .nav-links.desktop-nav {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-content {
+        padding: 0.75rem 1rem;
+    }
+
+    .nav-buttons {
+        gap: 0.5rem;
+    }
+
+    .auth-cta {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}

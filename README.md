@@ -1,12 +1,12 @@
-# 🌾 AgriTech Web Application
+# 🌾 Farm Assist Web Application
 
-AgriTech is an innovative web platform designed to empower farmers and agricultural communities with AI-powered tools, real-time insights, and interactive collaboration features.
+Farm Assist is an innovative web platform designed to empower farmers and agricultural communities with AI-powered tools, real-time insights, and interactive collaboration features.
 
 ---
 
 ## 🖼️ Preview
 
-![AgriTech Dashboard](https://github.com/omroy07/AgriTech/blob/main/image/Screenshot%202025-06-03%20111019.png)
+Dashboard and feature previews will be added here.
 
  ---
  
@@ -40,19 +40,29 @@ AgriTech is an innovative web platform designed to empower farmers and agricultu
 
 ## 🚀 Technologies Used
 
-- **Frontend:** HTML, CSS, JavaScript  
-- **Backend:** Flask / Node.js 
-- **AI/ML Models:** For prediction modules (Crop, Yield, Disease)  
-- **Database:** MySQL / MongoDB  
-- **Hosting:** Localhost (127.0.0.1), with option for cloud deployment
+- Frontend: HTML, CSS, JavaScript  
+- Backend: Flask (Python)
+- AI/ML: scikit-learn, OpenCV, TensorFlow (module-specific)  
+- Storage: Local files (database optional)  
+- Hosting: Localhost (127.0.0.1); cloud-ready
   
 ---
 
-## 👥 Team Members & Roles
+## 👥 Team
 
-- **[Om Roy](https://github.com/omroy07)** – Project Lead & Web Developer  & Machine Learning Engineer
-- **[Kanisha Ravindra Sharma](https://github.com/KanishaSharma11)** – Machine Learning Engineer & Backend Developer
-- **[Shubhangi Roy](https://github.com/ShubhangiRoy12)** – Machine Learning Engineer & Backend Developer
+- K kameshraja — Project Lead, Web Developer, ML Engineer, Backend Developer
+
+---
+
+## ▶️ Run locally (Windows)
+
+1) Create a virtual environment and install dependencies.
+2) Copy `.env.example` to `.env` and add keys (optional for AI chat/Firebase).
+3) Start the server, then open http://127.0.0.1:5000/.
+
+Notes:
+- If you don’t set GEMINI_API_KEY, the chat uses a safe demo reply.
+- All static pages are served directly by Flask for easy local testing.
 
 ---
 
@@ -65,4 +75,46 @@ AgriTech is an innovative web platform designed to empower farmers and agricultu
 - 🗣️ Support for regional languages
 
 ---
+
+## 🔐 Authentication
+
+This app includes two auth options:
+
+- Demo auth in the browser (localStorage) for quick testing
+- Production auth in `server/` (Node/Express/MongoDB) with bcrypt + JWT
+
+Use the production auth:
+1. Create `server/.env` from `server/.env.example` and set:
+  - MONGO_URI, JWT_SECRET, JWT_REFRESH_SECRET, PORT=5050
+2. From `AgriTech/server` run:
+  - npm install
+  - node index.js
+3. Flask proxies `/api/auth/*` to the Node service. Override target by setting `AUTH_SERVER_URL` in `AgriTech/.env`.
+
+Endpoints exposed via Flask proxy:
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/logout
+- POST /api/auth/refresh
+- GET  /api/auth/profile (Authorization: Bearer <accessToken>)
+
+The refresh token is stored as an HTTP-only cookie by the Node server.
+
+---
+
+## 🌿 Plant Disease Detection Model
+
+We load PyTorch/TorchScript models from `Plant Disease Detection/` (prefer a `.pth`/TorchScript file and a `classes.txt`).
+
+For a strong baseline, see this public repo:
+
+- leaf-diseases-detect: https://github.com/shukur-alom/leaf-diseases-detect.git
+
+Recommended steps:
+- Train a model following their instructions.
+- Export a TorchScript `.pth` and `classes.txt` aligned to our loader.
+- Place both under `Plant Disease Detection/` and restart Flask.
+- Check `/api/tools/health` → `disease_detector_loaded: true`.
+
+We do not embed external repository code here; instead, use exported artifacts to integrate cleanly.
 

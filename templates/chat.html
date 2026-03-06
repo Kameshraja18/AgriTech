@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="/static/images/favicon_new.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' http://127.0.0.1:5000 http://localhost:5000;" />
+  <title data-i18n="chat.title">Farm Sage - Smart Farming Assistant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+
+  <link rel="stylesheet" href="/static/css/chat.css" />
+  <script src="/static/js/i18n.js" defer></script>
+</head>
+
+<body class="chat-page">
+  <a class="skip-link" href="#chat-container">Skip to chat</a>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-seedling"></i>
+        <h1>Farm Sage</h1>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle dark/light mode">
+          <i class="fas fa-sun sun-icon"></i>
+          <i class="fas fa-moon moon-icon"></i>
+          <span class="theme-text">Light</span>
+        </button>
+        <button id="chat-settings" class="btn-ghost header-btn" type="button" title="Settings" aria-label="Chat settings">
+          <i class="fas fa-sliders-h"></i>
+          <span class="btn-label">Settings</span>
+        </button>
+        <a href="/main.html" class="nav-back">
+          <i class="fas fa-arrow-left"></i> <span data-i18n="chat.back">Back to Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="chat-container">
+      <div class="chat-topbar">
+        <div class="chat-topbar__left">
+          <div class="assistant-avatar" aria-hidden="true">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="assistant-meta">
+            <div class="assistant-title">Farm Sage</div>
+            <div class="assistant-subtitle" data-i18n="chat.prompt">Ask me anything about agriculture, crops, or farming techniques</div>
+          </div>
+        </div>
+
+        <div class="chat-topbar__right">
+          <span id="ai-status" class="status-pill" title="AI service status">Checking…</span>
+          <button id="clear-chat" class="btn-ghost" type="button" title="Clear chat" aria-label="Clear chat">
+            <i class="fas fa-trash"></i>
+            <span class="btn-label">Clear Chat</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-window">
+        <div class="welcome-message">
+          <h3><i class="fas fa-leaf"></i> <span data-i18n="chat.welcome">Welcome to Farm Sage!</span></h3>
+          <p data-i18n="chat.powered">Ask questions about crops, soil, pests, irrigation, weather, and sustainable farming.</p>
+
+          <div class="welcome-toolbar" role="group" aria-label="Quick suggestions controls">
+            <div class="welcome-toolbar__left">
+              <span class="welcome-chip" id="context-chip" title="Location & season">Set your location</span>
+            </div>
+            <div class="welcome-toolbar__right">
+              <button id="refresh-suggestions" class="btn-ghost" type="button" aria-label="Refresh suggestions" title="Refresh suggestions">
+                <i class="fas fa-rotate"></i>
+                <span class="btn-label">Refresh</span>
+              </button>
+              <button id="toggle-suggestions" class="btn-ghost" type="button" aria-label="Hide suggestions" title="Hide suggestions">
+                <i class="fas fa-eye-slash"></i>
+                <span class="btn-label">Hide</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="suggestions">
+            <div class="suggestion" data-i18n="chat.suggestion1">Best crops for this season?</div>
+            <div class="suggestion" data-i18n="chat.suggestion2">Organic pest control methods</div>
+            <div class="suggestion" data-i18n="chat.suggestion3">Water conservation techniques</div>
+            <div class="suggestion" data-i18n="chat.suggestion4">Soil health improvement</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form">
+        <div class="input-container">
+          <textarea id="chat-input" rows="1" placeholder="e.g., What crops should I plant in winter in Tamil Nadu?" aria-label="Chat input" autofocus required></textarea>
+          <button type="button" id="voice-button" title="Voice" aria-label="Voice input">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button type="submit" id="send-button">
+            <i class="fas fa-paper-plane"></i> <span data-i18n="chat.send">Send</span>
+          </button>
+        </div>
+        <div class="composer-toolbar" role="group" aria-label="Composer tools">
+          <div class="composer-toolbar__left">
+            <button id="shortcut-help" class="btn-ghost" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">
+              <i class="fas fa-circle-info"></i>
+              <span class="btn-label">Shortcuts</span>
+            </button>
+            <div id="shortcut-popover" class="popover" role="dialog" aria-modal="false" aria-hidden="true">
+              <div class="popover-title">Keyboard</div>
+              <ul class="popover-list">
+                <li><b>Enter</b> — Send</li>
+                <li><b>Shift + Enter</b> — New line</li>
+                <li><b>Esc</b> — Close this tip</li>
+              </ul>
+            </div>
+          </div>
+          <div class="composer-toolbar__right">
+            <span id="char-count" class="char-count" aria-label="Character count">0 / 1000</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <dialog id="clear-confirm" class="dialog">
+    <form method="dialog" class="dialog-inner">
+      <h3>Clear all conversations?</h3>
+      <p>This will remove the current chat messages from this page. This cannot be undone.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn-ghost" type="submit">Cancel</button>
+        <button value="confirm" class="btn-danger" type="submit">Clear chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog">
+    <form method="dialog" class="dialog-inner" id="settings-form">
+      <h3>Chat settings</h3>
+      <div class="settings-grid">
+        <label class="field">
+          <span>Location (district/state)</span>
+          <input id="location-input" name="location" type="text" placeholder="e.g., Tiruvannamalai, Tamil Nadu" />
+        </label>
+        <label class="field">
+          <span>Season</span>
+          <select id="season-input" name="season">
+            <option value="">Auto</option>
+            <option value="winter">Winter</option>
+            <option value="summer">Summer</option>
+            <option value="monsoon">Monsoon</option>
+            <option value="kharif">Kharif</option>
+            <option value="rabi">Rabi</option>
+            <option value="zaid">Zaid</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Language</span>
+          <select id="language-input" name="language">
+            <option value="">Auto</option>
+            <option value="en">English</option>
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Response style</span>
+          <select id="style-input" name="style">
+            <option value="concise">Concise</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="detailed">Detailed</option>
+          </select>
+        </label>
+
+        <label class="field" style="grid-column: 1 / -1;">
+          <span>Conversation</span>
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-top:0.35rem;">
+            <input id="persist-input" name="persist" type="checkbox" checked />
+            <span style="font-size:0.95rem; color: var(--text-secondary);">Save chat on this device</span>
+          </div>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn-ghost" type="submit">Close</button>
+        <button value="save" class="btn-primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/js/chat.js"></script>
+  <script src="/static/js/theme.js"></script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/static/images/logo_new.png" alt="Farm Sage logo" class="footer-logo" />
+        <h3>Farm Sage</h3>
+        <p>Empowering India's Farming Future</p>
+        <div class="social-media">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+            aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+
+          <a href="https://www.linkedin.com/in/om-roy-3b809628a/" target="_blank" rel="noopener noreferrer"
+            aria-label="Connect with us on LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="main.html">Dashboard</a></li>
+          <li><a href="feed-back.html">Feedback</a></li>
+          <li><a href="chat.html">AI Assistant</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Tools</h4>
+        <ul>
+          <li>
+          <li><a href="/crop-recommendation">Crop Recommendation</a></li>
+          <li><a href="/yield-prediction">Yield Prediction</a></li>
+          <li><a href="/disease.html">Disease Detector</a></li>
+          <li><a href="/Crop_Planning/templates/cropplan.html">Crop Planner</a></li>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Farm Sage • Made for farmers</div>
+  </footer>
+</body>
+
+</html>
