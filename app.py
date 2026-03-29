@@ -15,6 +15,39 @@ import shutil
 from dotenv import load_dotenv
 import requests
 
+# Heavy/optional dependencies are best-effort so Vercel deploys with a slim set
+try:
+    import tensorflow as tf  # noqa: F401
+except Exception:
+    tf = None
+
+try:
+    import keras  # noqa: F401
+except Exception:
+    keras = None
+
+try:
+    import cv2  # noqa: F401
+except Exception:
+    cv2 = None
+
+try:
+    import matplotlib.pyplot as plt  # noqa: F401
+except Exception:
+    plt = None
+
+try:
+    import seaborn as sns  # noqa: F401
+except Exception:
+    sns = None
+
+try:
+    import torch  # noqa: F401
+    import torchvision  # noqa: F401
+except Exception:
+    torch = None
+    torchvision = None
+
 # Prefer modern Google GenAI client; fallback to deprecated package if present
 try:
     import google.genai as genai
