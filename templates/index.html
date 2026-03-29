@@ -24,6 +24,7 @@
     href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Libertinus+Serif:wght@400;600&display=swap"
     rel="stylesheet" />
   <link href="/static/css/theme.css" rel="stylesheet" />
+  <link href="/static/css/design-system.css" rel="stylesheet" />
   <link href="/static/css/style.css" rel="stylesheet" />
   <link href="/static/css/landing.css" rel="stylesheet" />
   <link href="/static/css/nav-enhanced.css" rel="stylesheet" />
@@ -171,10 +172,10 @@
       </div>
     </div>
   </nav>
-
-  <section class="hero hero-v2">
+    <main class="site-container ui-shell">
+    <section class="hero hero-v2">
     <div class="hero-overlay"></div>
-    <div class="hero-content animate-float">
+      <div class="hero-content animate-float ui-hero-surface">
       <div class="hero-badge bounce">🛡️ Protect the land. Grow the future.</div>
       <h2 class="serif fade-in-up" data-i18n="hero.title">Soil-first farming for <br><span class="highlight">modern
           growers</span></h2>
@@ -183,11 +184,11 @@
         yield.
       </p>
       <div class="hero-ctas fade-in-up delay-200">
-        <a href="/auth.html" class="cta-button primary animate-pulse cta-primary-enhanced" data-i18n="cta.openDashboard" aria-label="Launch Dashboard to access farming tools">
+        <a href="/auth.html" class="cta-button primary animate-pulse cta-primary-enhanced ui-cta ui-cta--primary" data-i18n="cta.openDashboard" aria-label="Launch Dashboard to access farming tools">
           <span class="cta-icon">🚀</span>
           <span class="cta-text">Launch Dashboard</span>
         </a>
-        <a href="#tools-preview" class="cta-button secondary smooth-scroll" data-i18n="cta.getStarted" aria-label="Scroll down to explore our farming tools">
+        <a href="#tools-preview" class="cta-button secondary smooth-scroll ui-cta ui-cta--ghost" data-i18n="cta.getStarted" aria-label="Scroll down to explore our farming tools">
           <span class="cta-text">Explore Tools</span>
           <span class="cta-arrow">↓</span>
         </a>
@@ -247,23 +248,23 @@
         <h2 class="serif">Intelligent Tools for <span class="highlight">Modern Agriculture</span></h2>
         <p>A comprehensive ecosystem designed to solve real-world farming challenges.</p>
       </div>
-      <div class="tools-grid">
-        <div class="tool-card glass scroll-trigger">
+      <div class="tools-grid ui-grid ui-grid-3">
+        <div class="tool-card glass scroll-trigger ui-card ui-card--interactive">
           <div class="tool-icon">🌱</div>
           <h3>Crop Recommendation</h3>
           <p>Find the perfect crop for your land based on soil nutrients and weather.</p>
         </div>
-        <div class="tool-card glass scroll-trigger">
+        <div class="tool-card glass scroll-trigger ui-card ui-card--interactive">
           <div class="tool-icon">🔬</div>
           <h3>Disease Detection</h3>
           <p>Upload a photo of your plant and identify diseases instantly with AI.</p>
         </div>
-        <div class="tool-card glass scroll-trigger">
+        <div class="tool-card glass scroll-trigger ui-card ui-card--interactive">
           <div class="tool-icon">📊</div>
           <h3>Yield Prediction</h3>
           <p>Estimate your harvest production using historical data and ML models.</p>
         </div>
-        <div class="tool-card glass scroll-trigger">
+        <div class="tool-card glass scroll-trigger ui-card ui-card--interactive">
           <div class="tool-icon">📅</div>
           <h3>Seasonal Planning</h3>
           <p>Strategic crop calendars and schedules for maximum harvest efficiency.</p>
@@ -277,8 +278,8 @@
       <h2 class="serif">Protect the farm, grow the income</h2>
       <p>Actionable playbooks that pair sustainability with profit for every season.</p>
     </div>
-    <div class="steward-grid">
-      <article class="steward-card scroll-trigger">
+    <div class="steward-grid ui-grid ui-grid-3">
+      <article class="steward-card scroll-trigger ui-card ui-card--interactive">
         <div class="steward-icon">🛡️</div>
         <h3>Field protection plan</h3>
         <p>Weekly guardrails on soil moisture, disease risk, and nutrient balance.</p>
@@ -288,7 +289,7 @@
           <li>AI images to spot stress early</li>
         </ul>
       </article>
-      <article class="steward-card scroll-trigger">
+      <article class="steward-card scroll-trigger ui-card ui-card--interactive">
         <div class="steward-icon">📈</div>
         <h3>Market-ready planning</h3>
         <p>Crop mix and rotation suggestions that de-risk price swings.</p>
@@ -298,7 +299,7 @@
           <li>Cost curves to protect margins</li>
         </ul>
       </article>
-      <article class="steward-card scroll-trigger">
+      <article class="steward-card scroll-trigger ui-card ui-card--interactive">
         <div class="steward-icon">🌦️</div>
         <h3>Climate guardrails</h3>
         <p>Local weather intelligence blended with crop science to avoid shocks.</p>
@@ -318,8 +319,8 @@
         <h2 class="serif">Simple, Transparent <span class="highlight">Pricing</span></h2>
         <p>Choose the plan that fits your farm size and needs</p>
       </div>
-      <div class="pricing-grid">
-        <div class="pricing-card scroll-trigger" data-tier="smallholder">
+      <div class="pricing-grid ui-grid ui-grid-3">
+        <div class="pricing-card scroll-trigger ui-card ui-card--interactive" data-tier="smallholder">
           <div class="pricing-badge">Most Popular</div>
           <div class="pricing-icon">🧺</div>
           <h3 class="pricing-title">Smallholder</h3>
@@ -340,7 +341,7 @@
           <a href="/auth.html?plan=smallholder" class="pricing-btn">Start Free</a>
         </div>
 
-        <div class="pricing-card pricing-featured scroll-trigger" data-tier="middle">
+        <div class="pricing-card pricing-featured scroll-trigger ui-card ui-card--interactive" data-tier="middle">
           <div class="pricing-badge featured">Recommended</div>
           <div class="pricing-icon">🌾</div>
           <h3 class="pricing-title">Middle-income Farmer</h3>
@@ -362,7 +363,7 @@
           <a href="/auth.html?plan=middle" class="pricing-btn">Plan My Season</a>
         </div>
 
-        <div class="pricing-card scroll-trigger" data-tier="modern">
+        <div class="pricing-card scroll-trigger ui-card ui-card--interactive" data-tier="modern">
           <div class="pricing-badge">Pro</div>
           <div class="pricing-icon">🚜</div>
           <h3 class="pricing-title">Modern Agripreneur</h3>
@@ -393,8 +394,8 @@
   <section id="segments" class="segments">
     <div class="features-container">
       <h2 class="features-title serif">Built for every kind of farmer</h2>
-      <div class="segments-grid">
-        <div class="segment-card scroll-trigger">
+      <div class="segments-grid ui-grid ui-grid-3">
+        <div class="segment-card scroll-trigger ui-card ui-card--interactive">
           <div class="segment-icon">🧺</div>
           <h3 class="segment-title serif">Smallholder</h3>
           <ul class="segment-points">
@@ -404,7 +405,7 @@
           </ul>
           <a href="#pricing" class="segment-cta smooth-scroll" aria-label="View pricing for Smallholder plan">Start free</a>
         </div>
-        <div class="segment-card scroll-trigger">
+        <div class="segment-card scroll-trigger ui-card ui-card--interactive">
           <div class="segment-icon">🌾</div>
           <h3 class="segment-title serif">Middle‑income farmer</h3>
           <ul class="segment-points">
@@ -414,7 +415,7 @@
           </ul>
           <a href="#pricing" class="segment-cta smooth-scroll" aria-label="View pricing for Middle-income farmer plan">Plan my season</a>
         </div>
-        <div class="segment-card scroll-trigger">
+        <div class="segment-card scroll-trigger ui-card ui-card--interactive">
           <div class="segment-icon">🚜</div>
           <h3 class="segment-title serif">Modern agripreneur</h3>
           <ul class="segment-points">
@@ -451,12 +452,14 @@
   </section>
 
   <section class="cta">
-    <div class="cta-content scroll-trigger">
+    <div class="cta-content scroll-trigger ui-card ui-card--interactive">
       <h3 class="serif">Ready to Transform Agriculture?</h3>
       <p>Join thousands of farmers, buyers, and suppliers who are already benefiting from our platform.</p>
-      <a href="/auth.html" class="cta-button" data-i18n="cta.getStarted">Get Started Today</a>
+      <a href="/auth.html" class="cta-button ui-cta ui-cta--primary" data-i18n="cta.getStarted">Get Started Today</a>
     </div>
   </section>
+
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">

@@ -20,6 +20,7 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/design-system.css" />
   <link rel="stylesheet" href="/static/css/theme.css" />
   <link rel="stylesheet" href="/static/css/dashboard.css" />
   <link rel="stylesheet" href="/static/css/main-visibility.css" />
@@ -117,9 +118,9 @@
   </div>
 
   <!-- Main Section -->
-  <main class="dashboard-main">
+  <main class="dashboard-main ui-shell">
     <!-- Farmer Welcome Banner -->
-    <div class="welcome-banner" style="
+    <div class="welcome-banner ui-hero-surface" style="
           text-align: center; 
           margin-bottom: 2.5rem; 
           background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
@@ -154,8 +155,8 @@
     </script>
 
     <!-- Grid Section (Cards) -->
-    <section class="grid-container">
-      <a href="/crop-recommendation" class="grid-item">
+    <section class="grid-container ui-grid ui-grid-3">
+      <a href="/crop-recommendation" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/crop_v2.png" alt="Crop Recommendation" loading="lazy" />
         <div class="grid-item-content">
           <h3>Crop Recommendation</h3>
@@ -170,7 +171,7 @@
         </div>
       </a>
 
-      <a href="/yield-prediction" class="grid-item">
+      <a href="/yield-prediction" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/yield_v2.png" alt="Yield Prediction" loading="lazy" />
         <div class="grid-item-content">
           <h3>Yield Prediction</h3>
@@ -185,7 +186,7 @@
         </div>
       </a>
 
-      <a href="/tools#bp" class="grid-item">
+      <a href="/tools#bp" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/chat_v2.png" alt="Business Planning & Budgeting" loading="lazy" />
         <div class="grid-item-content">
           <h3>Business Planning &amp; Budgeting</h3>
@@ -199,7 +200,7 @@
         </div>
       </a>
 
-      <a href="/disease.html" class="grid-item">
+      <a href="/disease.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/disease_v2.png" alt="Disease Prediction" loading="lazy" />
         <div class="grid-item-content">
           <h3>Disease Prediction</h3>
@@ -214,7 +215,7 @@
         </div>
       </a>
 
-      <a href="/fertilizer" class="grid-item">
+      <a href="/fertilizer" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/organic_v2.png" alt="Fertilizer Recommendation" loading="lazy" />
         <div class="grid-item-content">
           <h3>Fertilizer Recommendation</h3>
@@ -226,7 +227,7 @@
         </div>
       </a>
 
-      <a href="/seedlings" class="grid-item">
+      <a href="/seedlings" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/AgriActImg1.jpeg" alt="Seedling Classification" loading="lazy" />
         <div class="grid-item-content">
           <h3>Seedling Classification</h3>
@@ -238,7 +239,7 @@
         </div>
       </a>
 
-      <a href="/organic.html" class="grid-item">
+      <a href="/organic.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/organic_v2.png" alt="Organic Farming Guide" loading="lazy" />
         <div class="grid-item-content">
           <h3>Organic Farming Guide</h3>
@@ -253,7 +254,7 @@
         </div>
       </a>
 
-      <a href="/weather.html" class="grid-item">
+      <a href="/weather.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/weather_v2.png" alt="Weather check" loading="lazy" />
         <div class="grid-item-content">
           <h3>Weather Check</h3>
@@ -268,7 +269,7 @@
         </div>
       </a>
 
-      <a href="/farmer.html" class="grid-item">
+      <a href="/farmer.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/farmer_v2.png" alt="Farmer Connection" loading="lazy" />
         <div class="grid-item-content">
           <h3>Farmer Connection</h3>
@@ -283,7 +284,7 @@
         </div>
       </a>
 
-      <a href="/shopkeeper.html" class="grid-item">
+      <a href="/shopkeeper.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/shopkeeper_v2.png" alt="Shopkeeper Listings" loading="lazy" />
         <div class="grid-item-content">
           <h3>Shopkeeper Listings</h3>
@@ -298,7 +299,7 @@
         </div>
       </a>
 
-      <a href="/chat.html" class="grid-item">
+      <a href="/chat.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/Community.jpg" alt="Community Chat" loading="lazy" />
         <div class="grid-item-content">
           <h3>AI ChatBot</h3>
@@ -313,7 +314,7 @@
         </div>
       </a>
 
-      <a href="/plantation.html" class="grid-item">
+      <a href="/plantation.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/plantation_v2.png" alt="Plantation Guidance" loading="lazy" />
         <div class="grid-item-content">
           <h3>Plantation Guidance</h3>
@@ -328,7 +329,7 @@
         </div>
       </a>
 
-      <a href="/cropplan.html" class="grid-item">
+      <a href="/cropplan.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/Cropplan.jpg" alt="Crop Planning" loading="lazy" />
         <div class="grid-item-content">
           <h3>Crop Planning</h3>
@@ -343,7 +344,7 @@
         </div>
       </a>
 
-      <a href="/labour.html" class="grid-item">
+      <a href="/labour.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/labour_v2.png" alt="Schedule Labour & Alerts" loading="lazy" />
         <div class="grid-item-content">
           <h3>Labour Scheduling & Alerts</h3>
@@ -358,7 +359,7 @@
         </div>
       </a>
 
-      <a href="/equipment.html" class="grid-item">
+      <a href="/equipment.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/loan_equipment.png" alt="Equipment Rentals" loading="lazy" />
         <div class="grid-item-content">
           <h3>Equipment Rentals</h3>
@@ -373,7 +374,7 @@
         </div>
       </a>
 
-      <a href="Forum/forum.html" class="grid-item">
+      <a href="Forum/forum.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/chat_v2.png" alt="Farmer Forum" loading="lazy" />
 
         <div class="grid-item-content">
@@ -388,7 +389,7 @@
         </div>
       </a>
 
-      <a href="Crop_Prices_Tracker/templates/crop_price_tracker.html" class="grid-item">
+      <a href="Crop_Prices_Tracker/templates/crop_price_tracker.html" class="grid-item ui-card ui-card--interactive">
         <img src="/static/images/shopkeeper_v2.png" alt="Crop Price Tracker" loading="lazy" />
         <div class="grid-item-content">
           <h3>Crop Price Tracker</h3>
@@ -411,20 +412,20 @@
         <p>Select the type of loan you want to apply for:</p>
       </header>
 
-      <div class="loan-cards">
-        <div class="loan-card" data-type="crop">
+      <div class="loan-cards ui-grid ui-grid-4">
+        <div class="loan-card ui-card ui-card--interactive" data-type="crop">
           <img src="/static/images/loan_crop.png" alt="Crop Cultivation">
           <span>Crop Cultivation</span>
         </div>
-        <div class="loan-card" data-type="equipment">
+        <div class="loan-card ui-card ui-card--interactive" data-type="equipment">
           <img src="/static/images/loan_equipment.png" alt="Farm Equipment">
           <span>Farm Equipment</span>
         </div>
-        <div class="loan-card" data-type="water">
+        <div class="loan-card ui-card ui-card--interactive" data-type="water">
           <img src="/static/images/loan_water.png" alt="Water Source">
           <span>Water Source Development</span>
         </div>
-        <div class="loan-card" data-type="land">
+        <div class="loan-card ui-card ui-card--interactive" data-type="land">
           <img src="/static/images/loan_land.png" alt="Land Purchase">
           <span>Land Purchase</span>
         </div>

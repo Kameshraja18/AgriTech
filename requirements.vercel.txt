@@ -1,0 +1,11 @@
+flask
+flask-cors
+python-dotenv==1.0.0
+requests
+pymongo
+flask-bcrypt
+PyJWT
+joblib
+numpy
+google-generativeai
+google-genai
